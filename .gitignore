@@ -1,0 +1,7 @@
+.tmp/
+.claude/histories
+.claude/.cc-writes/
+.delegate-runs/
+.claude/plans/.claude/
+contrast/runs/
+.DS_Store
