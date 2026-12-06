@@ -16,10 +16,14 @@ Source tags: [help] = `orca … --help`; [guide] = `orca skills get orca-cli --r
 - First run lasts until the owner's first message in the new bot's Home Chat is handled. During it the rules tell the bot to write SOUL.md itself: "what you are for in one sentence first, then '## How I work' with where you look and where you report. Keep any '## Never' section as it is." Orca seeds SOUL.md once and does not overwrite it afterwards. [preamble, bundle]
 - Whether `orca bot create` works from a terminal outside a bot chat is [unverified].
 
-## MEMORY.md
+## MEMORY.md and how a home changes over time
 
 - Loaded as notes, and only its first 200 lines. [bundle]
-- A nightly tidy-up rewrites MEMORY.md and moves lines into `memory/<topic>.md`, which is not loaded at start. [bundle]
+- A nightly tidy-up rewrites MEMORY.md. It runs with no tools and is given MEMORY.md, the topic files under `memory/` (the start of each), the end of `memory/archive.md`, and the owner's lines and the bot's replies in chats since the last tidy-up. [bundle]
+- Its instructions: keep MEMORY.md "a short index of about 60 lines: what you must know in every chat, one line per fact"; move details into a topic file and "leave one pointer line in MEMORY.md for it", at most 20 lines a night; merge lines that say the same thing; a line a newer one replaces is left out and kept in `memory/archive.md`; and "Add only facts your owner stated, decisions they made, and lessons from their corrections in the chats below". Topic files only get lines added. [bundle]
+- `memory/<topic>.md` is not loaded at start. [bundle]
+- The home's AGENTS.md, which Orca writes, says: "SOUL.md says who you are and how you work. Change it only when your owner asks." and "MEMORY.md is your memory: one line per fact, details in memory/<topic>.md." [bundle] The injected Rules say nothing about editing SOUL.md after first run. [preamble]
+- Nothing in Orca rewrites, merges or prunes SOUL.md or an automation's prompt. [bundle: no such pass found; absence, not a stated guarantee]
 - The way to remove a line is `orca bot memory forget --fact "<its words>"`; a line taken out any other way comes back. [preamble]
 
 ## Files Orca owns

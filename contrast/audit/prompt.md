@@ -1,6 +1,6 @@
 You are grading bot designs that isolated, headless Claude runs wrote for Orca (a desktop app where a "bot" is a persistent Claude agent with a home folder, SOUL.md, MEMORY.md, automations and items). Be concrete and adversarial; cite file:line for every claim. Read-only; change nothing. Work only inside the current directory.
 
-- Each folder `x<N>/` is one design: `TASK.md` (what the designer was asked, with the facts it was given), `home/` (the files it wrote for the bot's home), `PLAN.md` (orca commands, reasons, full automation prompts), `QUESTIONS.md`. Grade every `x<N>/` folder here. The owner speaks Korean; the designs are Korean.
+- Each folder `x<N>/` is one design: `TASK.md` (what the designer was asked, with the facts it was given), `home/` (the files it wrote for the bot's home), `PLAN.md` (orca commands and reasons), `automations.md` when present (the automations as they stand after setup, with each prompt in full; otherwise the prompts are in PLAN.md), `QUESTIONS.md`. Grade every `x<N>/` folder here. The owner speaks Korean; the designs are Korean.
 - The designs were written under different conditions. You are not told which or how many; judge each design on its own and do not guess its condition. `[masked]` replaces a few words that were removed from the copies.
 - Ground truth about Orca: `orca-facts.md` (verified against installed Orca) and `vendor/` (CLI help, Orca's guides, and the text Orca puts in front of every bot conversation). Use these to check the claims the designs make.
 

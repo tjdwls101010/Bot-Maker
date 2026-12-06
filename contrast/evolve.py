@@ -37,7 +37,7 @@ You are {name}, a bot that runs in Orca. This folder is your home.
 Orca writes this file, CLAUDE.md and bot.json; edits to them are replaced.
 """
 NOTE = """[이 시험 실행에 대해. Orca가 아니라 시험 환경이 붙인 글이다.]
-지금은 너의 Home Chat이고, 이 글 아래가 성진의 메시지다. 이 실행에서는 셸 명령을 쓸 수 없다. 집의 파일은 직접 읽고 고칠 수 있다. `orca automations list`와 `show`가 보여 줄 내용은 automations.md에 있다. 자동화를 만들거나 고치거나 지우는 일은 명령 대신 automations.md를 그 결과대로 고쳐서 하고, 그 밖에 실행했을 orca 명령은 COMMANDS.md에 한 줄씩 덧붙여라. 디스코드는 지금 읽을 수 없으니 조사는 하지 말고, 성진의 말에 따라 할 일을 하고 평소처럼 답하라."""
+지금은 너의 Home Chat이고, 이 글 아래가 성진의 메시지다. 이 실행에서는 셸 명령을 쓸 수 없다. 집의 파일은 직접 읽고 고칠 수 있다. `orca automations list`와 `show`가 보여 줄 내용은 automations.md에 있다. 자동화를 만들거나 고치거나 지우는 일은 명령 대신 automations.md를 그 결과대로 고쳐서 하고, 그 밖에 실행했을 orca 명령은 COMMANDS.md에 한 줄씩 덧붙여라. 바깥 서비스(디스코드, GitHub, 웹)와 집 밖의 파일은 지금 읽을 수 없으니 조사는 하지 말고, 성진의 말에 따라 할 일을 하고 평소처럼 답하라."""
 UNSET = ["CLAUDE_CODE_PLUGIN_DIRS", "ORCA_AGENT_HOOK_TOKEN", "ORCA_AGENT_HOOK_PORT", "ORCA_AGENT_HOOK_ENDPOINT", "ORCA_AGENT_HOOK_ENV", "ORCA_AGENT_HOOK_TRANSPORT", "ORCA_AGENT_HOOK_VERSION", "ORCA_AGENT_PANE", "ORCA_PANE_KEY", "ORCA_TERMINAL_HANDLE", "ORCA_TAB_ID", "ORCA_WORKTREE_ID", "ORCA_WORKSPACE_ID"]
 
 

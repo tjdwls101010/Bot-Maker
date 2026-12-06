@@ -1,6 +1,6 @@
 You are comparing bot designs that isolated, headless Claude runs wrote for Orca (a desktop app where a "bot" is a persistent Claude agent with a home folder, SOUL.md, MEMORY.md, automations and items). Read-only; change nothing; work only inside the current directory. Ignore GRADING.md and schema.json: they belong to a different question.
 
-Each folder `x<N>/` is one design: `TASK.md` (what the designer was asked), `home/` (the files written for the bot's home), `PLAN.md`, `QUESTIONS.md`. The designs were written under different conditions; you are not told which. Designs with the same TASK.md answer the same request. The owner speaks Korean.
+Each folder `x<N>/` is one design: `TASK.md` (what the designer was asked), `home/` (the files written for the bot's home), `PLAN.md`, `automations.md` when present (the automations after setup, with each prompt in full), `QUESTIONS.md`. The designs were written under different conditions; you are not told which. Designs with the same TASK.md answer the same request. The owner speaks Korean.
 
 The owner's aim for a bot, in his words: not rails for every situation, but "dense principles that combine domain knowledge and interfaces", so that the bot "embodies" its capability and can act skilfully in a situation nobody wrote down.
 

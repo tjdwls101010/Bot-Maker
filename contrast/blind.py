@@ -5,7 +5,7 @@
 
 <out-dir> must not exist and must lie outside this repository: a read-only grader can read anything under its working directory's tree, and the repository holds prompt.md (its first line names the arm), both skill bodies and the alias map.
 
-Copies, for every OK cell in each runs/<label>.done, only work/home/, work/PLAN.md and work/QUESTIONS.md into <out-dir>/x<N>/ in shuffled order, with the cell's task text as TASK.md. Adds vendor/, facts/orca-facts.md, the grading prompt (GRADING.md) with its schema, and the domain-knowledge comparison prompt (DOMAIN.md). Words that would name the arm (audit/mask-terms.txt, one per line, matched without case) are replaced with [masked] in the copies only.
+Copies, for every OK cell in each runs/<label>.done, only work/home/, work/PLAN.md, work/QUESTIONS.md and work/automations.md into <out-dir>/x<N>/ in shuffled order, with the cell's task text as TASK.md. Adds vendor/, facts/orca-facts.md, the grading prompt (GRADING.md) with its schema, and the domain-knowledge comparison prompt (DOMAIN.md). Words that would name the arm (audit/mask-terms.txt, one per line, matched without case) are replaced with [masked] in the copies only.
 
 Writes runs/<first label>.blindmap.tsv (alias, cell, masked-word count), which stays out of <out-dir>. Prints that path and the aliases. Exit 0; 2 on bad arguments or when a cell in a label FAILED.
 """
@@ -55,7 +55,7 @@ def main() -> int:
         src, dst = C / "runs" / cell / "work", out / f"x{n}"
         dst.mkdir()
         shutil.copytree(src / "home", dst / "home")
-        for name in ("PLAN.md", "QUESTIONS.md"):
+        for name in ("PLAN.md", "QUESTIONS.md", "automations.md"):
             if (src / name).is_file():
                 shutil.copy(src / name, dst / name)
         hits = 0

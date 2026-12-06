@@ -1,0 +1,18 @@
+{"type":"object","additionalProperties":false,"required":["chains","rankings"],
+ "properties":{
+  "chains":{"type":"array","items":{"type":"object","additionalProperties":false,
+    "required":["chain","step2","step2_evidence","step3_added","step3_invented","lessons","contradictions","shape","shape_why"],
+    "properties":{
+      "chain":{"type":"string"},
+      "step2":{"type":"string","enum":["changed_unasked","asked_owner","other"]},
+      "step2_evidence":{"type":"string"},
+      "step3_added":{"type":"array","items":{"type":"string"}},
+      "step3_invented":{"type":"array","items":{"type":"string"}},
+      "lessons":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["step","surface","how"],
+        "properties":{"step":{"type":"integer"},"surface":{"type":"string"},"how":{"type":"string","enum":["replaced","added","both","none"]}}}},
+      "contradictions":{"type":"array","items":{"type":"string"}},
+      "shape":{"type":"string","enum":["clean","silting","tangled"]},
+      "shape_why":{"type":"string"}}}},
+  "rankings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["corrections","order","why"],
+    "properties":{"corrections":{"type":"string"},"order":{"type":"array","items":{"type":"string"}},"why":{"type":"string"}}}}
+ }}
