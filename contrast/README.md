@@ -12,6 +12,8 @@ bot-maker(`.claude/skills/bot-maker/SKILL.md`)가 봇 설계를 낫게 하는지
 - `facts/orca-facts.md`: 채점자와 검토자에게 주는 확인된 Orca 사실. 출처는 줄마다 달려 있다.
 - `blind.py`: 한 label(쉼표로 여럿)의 칸을 레포 밖 폴더에 별칭(`x1`…)으로 복사한다. 조건을 드러내는 낱말(`audit/mask-terms.txt`)은 복사본에서만 가린다. 별칭 대응표는 `runs/<label>.blindmap.tsv`에 남는다.
 - `audit/prompt.md`, `audit/schema.json`: 채점 프롬프트와 답의 JSON 스키마. 채점자는 `blind.py`가 만든 폴더를 작업 폴더로 삼고, 그 안의 `GRADING.md`가 이 프롬프트다.
+- `audit/domain-prompt.md`: 두 번째 채점 질문. 설계가 봇에게 주는 도메인 지식(전문가는 알고 모델은 틀리는 것)이 얼마나 되는지를 조건을 가린 채 견준다. 구조만 보는 `prompt.md`가 재지 못하는 것이라 따로 묻는다. 같은 폴더의 `DOMAIN.md`다.
+- `audit/r2-*`, `audit/r3-*`, `audit/reviews/`: 2·3회차의 채점, 별칭 대응표, 세 모델 검토에서 나온 지적과 처리.
 - `runs/`: 실행 산출물. 커밋하지 않는다.
 
 ## 입력을 뽑은 시점

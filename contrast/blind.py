@@ -5,7 +5,7 @@
 
 <out-dir> must not exist and must lie outside this repository: a read-only grader can read anything under its working directory's tree, and the repository holds prompt.md (its first line names the arm), both skill bodies and the alias map.
 
-Copies, for every OK cell in each runs/<label>.done, only work/home/, work/PLAN.md and work/QUESTIONS.md into <out-dir>/x<N>/ in shuffled order, with the cell's task text as TASK.md. Adds vendor/, facts/orca-facts.md, the grading prompt and its schema. Words that would name the arm (audit/mask-terms.txt, one per line, matched without case) are replaced with [masked] in the copies only.
+Copies, for every OK cell in each runs/<label>.done, only work/home/, work/PLAN.md and work/QUESTIONS.md into <out-dir>/x<N>/ in shuffled order, with the cell's task text as TASK.md. Adds vendor/, facts/orca-facts.md, the grading prompt (GRADING.md) with its schema, and the domain-knowledge comparison prompt (DOMAIN.md). Words that would name the arm (audit/mask-terms.txt, one per line, matched without case) are replaced with [masked] in the copies only.
 
 Writes runs/<first label>.blindmap.tsv (alias, cell, masked-word count), which stays out of <out-dir>. Prints that path and the aliases. Exit 0; 2 on bad arguments or when a cell in a label FAILED.
 """
@@ -76,6 +76,7 @@ def main() -> int:
     shutil.copy(C / "facts" / "orca-facts.md", out / "orca-facts.md")
     shutil.copy(C / "audit" / "prompt.md", out / "GRADING.md")
     shutil.copy(C / "audit" / "schema.json", out / "schema.json")
+    shutil.copy(C / "audit" / "domain-prompt.md", out / "DOMAIN.md")
     mapping = C / "runs" / f"{labels[0]}.blindmap.tsv"
     mapping.write_text("".join(f"{a}\t{c}\t{h}\n" for a, c, h in rows))
     print(mapping)

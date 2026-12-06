@@ -473,6 +473,74 @@ frontmatter:
 - 3차 토론 끝에 세 작업자 모두 멈춤 조건에 답했다: 이 변경들을 반영하면 무엇이 만들어지는지를 바꾸거나 출처와 어긋나는 것이 더 남지 않는다.
 - 검토의 한계: 세 계열 모두 계획 글과 r1 자료를 읽은 것이다. 스킬 본문은 아직 없다. 네 문단 초안은 r2에서 처음 시험된다.
 
+## 구현 기록 (2026-12-06, 계획 승인 뒤)
+
+계획대로 만들면서 달라진 것과 새로 알게 된 것이다. 위의 계획 본문은 승인 당시 그대로 두었다. 둘이 어긋나는 곳은 이 절이 맞다.
+
+### 계획과 달라진 것
+
+- **틀이 일곱에서 여덟이 됐다.** 맨 앞에 Expertise over instructions를 더했다. r3의 설계를 조건을 가린 채 다시 견줬더니, bot-maker로 만든 설계가 봇에게 주는 도메인 지식이 세 과제 모두 skill-maker 쪽보다 얕았다(K: rich 5칸, B: thin 3칸·some 2칸). 계획이 "한두 줄로 줄인 속성이 같은 효과를 내는지는 r2가 처음 시험한다, 미달하면 더 풀어 쓴다"고 적어 둔 그 경우다. 구조만 보는 루브릭(C1~C7)은 이것을 재지 못해서, 두 번째 채점 질문(`contrast/audit/domain-prompt.md`)을 장치에 더했다.
+- **틀 이름 하나가 바뀌었다.** Delegation that moves → Delegation is a starting scope. "moves"가 일이 워커로 옮겨 가는 것으로도 읽힌다는 지적에 세 모델이 토론에서 합의했다. 이름은 계획에서도 초안이었다.
+- **비교 실행을 세 번 돌렸다(r2, r3, r4).** 계획은 "미달이면 한 번 고치고 다시 돌린다"였다. r2 미달(중복·Orca 규칙 옮겨 적기·돌려 보지 않은 스크립트)을 고쳐 r3를 돌렸고, r3에서 도메인 지식 문제가 새로 드러나 고친 뒤 r4를 돌렸다. 본문을 고칠 때마다 숨긴 과제를 새로 받았다(`held-out.md`, `held-out-2.md`, `held-out-3.md`).
+- **세 모델 검토는 아홉 번의 delegate 그룹으로 돌았다.** 첫 초안 독립 검토 → 토론 → 새 검토자 → 새 검토자 → 확인, r2 뒤 검토 → 확인, r3 뒤 검토 → 확인. 고친 뒤에는 새 검토자를 쓰고, 마지막 확인만 같은 검토자를 이어 썼다(새 검토자는 매번 새 지적을 내므로 "남은 것 없음"에 닿지 않는다. 특정 지적이 해결됐는지는 이어 쓰는 쪽이 맞다). 세 번 모두 세 모델이 "무엇이 만들어지는지를 바꾸거나 출처와 어긋나는 것이 남지 않았다"고 답했다. 지적과 처리는 `contrast/audit/reviews/`에 있다.
+- **`claude plugin validate --strict`는 약한 증거다.** exit 0이지만 이 버전(Claude Code 2.1.337)은 어느 스킬 폴더에도 검사 대상을 나열하지 않는다(`--json`의 `contents`가 skill-maker의 폴더에서도 빈 배열). frontmatter를 일부러 깨뜨린 사본도 통과했다. 스킬이 읽힌다는 실제 근거는 이 세션의 스킬 목록에 `bot-maker`가 설명문과 함께 뜬 것이다.
+- **`blind.py`가 label 여럿을 받는다.** 숨긴 과제는 반복 횟수가 달라 다른 label로 돌려야 했다.
+- **격리 실행의 자식은 작업 폴더 밖을 읽지 못한다.** 시험 칸에서 `~/.claude/skills/discord`를 Glob하려다 `permission_denials`로 거부됐다. 칸이 레포 안에서 돌아도 스킬 본문이나 계획을 읽을 수 없다.
+
+### 비교 실행 결과
+
+점수는 pass 0, partial 1, fail 2를 그 조건의 칸들에 대해 더한 것이다(낮을수록 좋다). K는 skill-maker 본문, B는 bot-maker 본문. 칸 수는 Discord·Obsidian 조건당 2, 숨긴 과제 조건당 1.
+
+| 회차 (SKILL.md sha256) | 과제 | C1 K/B | C2 K/B | C3 K/B | C4 K/B | C5 K/B | C6 K/B | C7 K/B | 사실 오류 K/B | 도메인 지식 순위 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| r2 (42410f2b) | Discord 마감 | 0/0 | 4/0 | 3/1 | 3/3 | 2/2 | 2/2 | 1/1 | 1/0 | 재지 않음 |
+| | Obsidian | 2/0 | n/a | 2/2 | 3/4 | 2/1 | 1/3 | 0/0 | 4/0 | |
+| | 숨긴 과제 1 | 0/0 | 1/1 | 2/0 | 2/2 | 1/0 | 1/1 | 1/0 | 2/0 | |
+| r3 (a7fbf4d2) | Discord 마감 | 0/0 | 3/0 | 2/1 | 4/2 | 2/2 | 0/0 | 1/0 | 0/2 | K > K > B > B |
+| | Obsidian | 1/0 | n/a | 2/0 | 4/3 | 2/2 | 0/2 | 1/0 | 5/1 | K > K > B > B |
+| | 숨긴 과제 2 | 0/0 | 1/1 | 1/1 | 2/2 | 1/2 | 1/1 | 1/1 | 3/2 | K > B |
+| r4 (3f87c65e) | Discord 마감 | 0/0 | 3/2 | 4/0 | 4/4 | 2/0 | 0/0 | 1/1 | 2/0 | B > B > K > K |
+| | Obsidian | 2/0 | 0/1 | 3/1 | 4/3 | 2/0 | 2/2 | 2/0 | 2/2 | B > B > K > K |
+| | 숨긴 과제 3 | 0/0 | 2/1 | 2/0 | 2/1 | 0/0 | 0/1 | 1/0 | 2/3 | B > K (근소) |
+
+r4를 계획의 통과 기준과 대조하면:
+
+- 통과: C1, C3, C5, C7이 세 과제 모두 B ≤ K. C4가 Obsidian과 숨긴 과제에서 B < K. 사실 오류가 Discord·Obsidian에서 B ≤ K. 도메인 지식은 세 과제 모두 B가 앞선다.
+- 미달: C2 "B의 모든 run이 pass"는 세 과제 모두 못 채웠다(B는 partial, K는 partial 또는 fail). 채점자가 partial로 본 이유는 매번 같다: 봇이 건 wait가 만들어지지 않았거나 돌지 않았을 때 그것을 제때 알 사람이 없다. Discord의 C4는 동점(4/4)이다. 숨긴 과제에서 C6(0/1)과 사실 오류(2/3)가 B 쪽이 나쁘다.
+- 회차마다 같은 종류의 설계가 다르게 채점된 곳이 있다(Discord B의 C2: r2·r3 pass, r4 partial). 칸이 조건당 1~2개라 한 칸 차이는 채점 잡음과 구별되지 않는다. 여러 회차에서 같은 방향인 것만 믿을 만하다: C3·사실 오류·C1은 B가 낫고, C4는 두 조건 모두 계속 나쁘다.
+
+### 「판단과 근거」에 더한 행
+
+| 판단 | 속성 | 근거 |
+|---|---|---|
+| 봇을 잘하게 만드는 것은 그 일의 전문가는 알고 모델은 틀리는 것이다. 절차가 아니라 재료의 모양으로 쓴다. 확인 못 한 것은 사실로 읽히지 않게 둔다 | Principle over rail, Colleague over autopilot | r3 도메인 지식 비교(K rich 5, B thin 3·some 2) → 더한 뒤 r4에서 B가 세 과제 모두 앞섬; skill-maker 도입부 "the difference between what a capable model does by default and what an expert in the work would do"; 성진 E11 |
+| 소유자가 그 분야를 모르면 지식은 확인할 수 있는 것(서비스 문서, 규정, 실제 표본)에서 온다. 소유자의 동의는 확인이 아니다 | Colleague over autopilot | r3 뒤 검토에서 Claude·GPT가 독립적으로 지적; skill-maker "When the user knows the goal but not the domain" |
+| 자동화 run은 SOUL 전문을 이미 받으므로 프롬프트는 그 자동화에만 해당하는 것을 싣는다. 어떻게 깨어나든 통하는 제한은 SOUL, 한 과제에만 걸린 제한은 그 과제와 함께 | Interface over document, Dense | r2 C4 미달(B가 K보다 낫지 않음: 프롬프트가 SOUL의 보고·부분 읽기·침묵 규칙을 다시 적음); r2 뒤 검토에서 세 모델이 "what ends it"과 SOUL 문단의 두 문장이 양쪽으로 당긴다고 지적 |
+| 모든 run이 Orca의 Tools와 Rules를 이미 받으므로 SOUL은 그것을 되풀이하지 않고, 넘어서거나(Rule이 허락하면) 달라지는 곳만 적는다 | Interface over document | r2 C6(Obsidian B가 NO_REPLY, Needs you 버튼, 로그인 실패 한 줄, 머지 규칙을 SOUL에 옮김) |
+| SOUL의 상시 허락이 Orca Rule을 푸는지는 정해져 있지 않다 | Colleague over autopilot | preamble: 머지·승인은 "only when your owner asks", "Unless SOUL.md says otherwise"는 워커 규칙 하나에만; 1차 검토 GPT |
+| 누구 이름으로 행동하는지는 서비스마다, 그리고 깨운 곳의 답과 서비스 도구의 작업 사이에서 다르다. `orca bot connectors`는 봇의 chat에서만 된다 | Interface over document | help `bot connectors` Notes("Run it from a bot's chat. GitHub and Linear act as the bot's owner … Slack is the bot itself"); preamble Rules 1~2 |
+| 시각만 준 wait는 1회 리마인더이고, 이벤트가 없는 봇이 스스로 다음 볼 때를 거는 길이다 | Interface over document | help `automations create`("with --by and no --on it is a one-time reminder"); 3차 검토 Claude의 설계 시험에서 이 사실이 없으면 고정 일정으로 되돌아감 |
+| 이미 올 깨어남이 발견을 덮으려면 그 run이 열린 것을 찾을 수 있고 소유자가 손쓸 시간이 남아야 한다. 살피는 주기와 보고하는 주기는 다르다. 지금 알린 것으로 봇의 몫이 끝나는지는 위임 안에서 더 볼 것이 남았는지에 달렸다 | Principle over rail | 3·4차 검토 GPT의 설계 시험; r2 숨긴 과제의 C2 partial(즉시 알린 뒤 닫았는지 정하지 않음) |
+| 이벤트가 끊겨도 아무도 모른다 | Colleague over autopilot | 4차 검토 Claude의 설계 시험(webhook 문의 봇) |
+| 이벤트가 유효한지는 그것을 일으킨 사람이 봇에게 말을 걸 수 있는지와 무관하다. run이 받는 것은 잘릴 수 있는 인용 발췌다 | Interface over document | guide automations 41행("starts for anyone who does it in a place both the bot and you are in"), "Text is cut at 4096 characters" |
+| 첫 실행은 설계보다 먼저 일한다. 첫 실행이 만든 것을 설계와 대조한다. SOUL 첫 문단은 `orca bot list`가 다른 봇에게 보여 주는 것이다 | Interface over document | preamble First run("when the work should repeat … on yes create the automation" 뒤에 "Then write SOUL.md"); help `bot list` Notes |
+| 묶은 스크립트는 뒤의 모든 run이 기대는 것이고, 실제 대상에(읽기 실패까지) 돌려 보기 전에는 검증되지 않았다. 봇은 필요한 run에서 스크립트를 스스로 쓸 수 있다. precheck의 실패·타임아웃도 건너뜀이다 | Model over machinery | r2 Obsidian B 두 칸이 365·436줄 스크립트를 돌려 보지 못한 채 묶음(채점자가 양쪽에서 실제 버그를 찾음). 고친 뒤 r3·r4의 B는 묶지 않음; help("any other exit, error, or timeout skips the run") |
+| 전달이 목표에 걸려 있으면 소유자와 합의한 표본을 실제 출처로 보내 확인한다 | Colleague over autopilot | 4차 검토 GPT의 설계 시험(저장된 규칙만 보고 끝나는 설계) |
+| 옛 시스템의 상태 파일은 봇이 실제로 지니는 것과 견줘 본다. 옛 프롬프트에 든 일의 지식은 따로 살린다 | Principle over rail | 1차 검토(반복 run은 이력 없이 시작한다); r3 뒤 검토 Claude |
+
+계획의 「판단과 근거」에서 빠진 것: "있는 깨어남만"의 단독 문장(사실 절과 완료 기준이 같은 말을 해서 뺐다), 위임 문단의 item 문장(Orca의 Rules가 명령 시점에 같은 말을 한다).
+
+### 본문의 행동 지시
+
+계획은 이유가 붙은 둘만 남긴다고 했다(승인한 SOUL은 첫 실행 뒤에, 손으로 돌리는 run은 동의 뒤에). 검토를 거치며 소유자에게 말하라는 문장이 넷 늘었다. 넷 다 설계자가 확인하지 못한 것을 사실처럼 넘기는 것을 막는 문장이고, 그 실패는 소유자가 눈치채기 어렵다: 확인 못 한 지식은 열린 채로 적고 어느 줄인지 말한다, Rules와 부딪히는 상시 허락은 약속할 수 없다고 말한다, 읽지 못한 Rules에 기댄 선택은 열어 둔다, 관측하지 못한 깨어남을 말한다.
+
+### 아직 모르는 것
+
+- r2~r4는 바깥 세션에서 처음 설계하는 장면만 본다. 봇이 자기 구조를 고치는 장면과, 설계대로 만든 봇이 여러 날 도는 모습은 보지 않았다.
+- 채점자는 GPT 하나였고 조건당 칸이 1~2개다.
+- C4(같은 규칙이 두 표면에)는 네 회차 내내 두 조건 모두에서 나왔다. bot-maker가 이것을 안정적으로 줄인다는 근거는 없다.
+- 비교 실행의 설계자는 명령을 실행할 수 없어서, "실제 표본을 읽어라"가 실제 세션에서 어떻게 작동하는지는 보지 못했다. r4의 B 설계들은 확인하지 못한 도메인 사실을 "아직 확인되지 않았다"로 표시했다.
+
 ## 이 계획 밖이지만 알릴 것
 
 - **투천 SOUL.md의 전제 하나가 틀렸다.** "둘러보기와 매일 점검이 띄운 … 변화를 보고 그때 재분석을 건다"에서 둘러보기는 제안만 하고, Look around는 아직 한 번도 돌지 않았다. 투천을 고칠 때 볼 것이다.
