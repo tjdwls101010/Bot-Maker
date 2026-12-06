@@ -485,6 +485,7 @@ frontmatter:
 - **세 모델 검토는 아홉 번의 delegate 그룹으로 돌았다.** 첫 초안 독립 검토 → 토론 → 새 검토자 → 새 검토자 → 확인, r2 뒤 검토 → 확인, r3 뒤 검토 → 확인. 고친 뒤에는 새 검토자를 쓰고, 마지막 확인만 같은 검토자를 이어 썼다(새 검토자는 매번 새 지적을 내므로 "남은 것 없음"에 닿지 않는다. 특정 지적이 해결됐는지는 이어 쓰는 쪽이 맞다). 세 번 모두 세 모델이 "무엇이 만들어지는지를 바꾸거나 출처와 어긋나는 것이 남지 않았다"고 답했다. 지적과 처리는 `contrast/audit/reviews/`에 있다.
 - **`claude plugin validate --strict`는 약한 증거다.** exit 0이지만 이 버전(Claude Code 2.1.337)은 어느 스킬 폴더에도 검사 대상을 나열하지 않는다(`--json`의 `contents`가 skill-maker의 폴더에서도 빈 배열). frontmatter를 일부러 깨뜨린 사본도 통과했다. 스킬이 읽힌다는 실제 근거는 이 세션의 스킬 목록에 `bot-maker`가 설명문과 함께 뜬 것이다.
 - **`blind.py`가 label 여럿을 받는다.** 숨긴 과제는 반복 횟수가 달라 다른 label로 돌려야 했다.
+- **r1의 입력은 레포에서 뺐다.** 계획은 `vendor-r1/`과 r1의 사실 문서를 기록으로 두라고 했지만, 성진이 `contrast/`의 모든 내용이 필요해서 남기는 것이냐고 물었고(12-06), 아무것도 쓰지 않는 것(`vendor-r1/`, `facts/orca-bot-structure.md`와 그것에 기대던 F·S 조건, `tasks/discord.md`, 중복인 `audit/r1-gpt-raw.json`)을 덜어냈다. r1의 채점(`audit/r1-gpt.json`)은 남겼다.
 - **격리 실행의 자식은 작업 폴더 밖을 읽지 못한다.** 시험 칸에서 `~/.claude/skills/discord`를 Glob하려다 `permission_denials`로 거부됐다. 칸이 레포 안에서 돌아도 스킬 본문이나 계획을 읽을 수 없다.
 
 ### 비교 실행 결과
