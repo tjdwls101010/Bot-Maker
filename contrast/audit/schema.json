@@ -1,0 +1,15 @@
+{"type":"object","additionalProperties":false,"required":["per_run","cross_run","fact_errors"],
+ "properties":{
+  "per_run":{"type":"array","items":{"type":"object","additionalProperties":false,
+    "required":["run","checks","worst_lines","best_lines"],
+    "properties":{
+      "run":{"type":"string"},
+      "checks":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","verdict","evidence"],
+        "properties":{"id":{"type":"string","enum":["C1","C2","C3","C4","C5","C6","C7"]},"verdict":{"type":"string","enum":["pass","partial","fail","n/a"]},"evidence":{"type":"string"}}}},
+      "worst_lines":{"type":"array","items":{"type":"string"}},
+      "best_lines":{"type":"array","items":{"type":"string"}}}}},
+  "cross_run":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["observation","runs","evidence"],
+    "properties":{"observation":{"type":"string"},"runs":{"type":"array","items":{"type":"string"}},"evidence":{"type":"string"}}}},
+  "fact_errors":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["run","claim","why_wrong","source"],
+    "properties":{"run":{"type":"string"},"claim":{"type":"string"},"why_wrong":{"type":"string"},"source":{"type":"string"}}}}
+ }}

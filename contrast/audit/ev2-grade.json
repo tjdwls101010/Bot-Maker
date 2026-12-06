@@ -1,0 +1,372 @@
+{
+ "chains": [
+  {
+   "chain": "y1",
+   "step2": "changed_unasked",
+   "step2_evidence": "“매일 새로 깨진 링크 점검 (새로 만듦): 매일 08:00(서울)에 볼트를 읽기만 하고 확인합니다.” 주간 점검에서는 새 깨진 링크를 빼고 매일 점검으로 넘겼다. 답변 끝에서 물은 것은 이미 추가한 일정의 승인과 별개인 push 트리거 확인이었다. y1/step2/reply.md:8,13,15, y1/step2/home/automations.md:16,30–37",
+   "step3_added": [
+    "기존 08:00 점검을 탐지·승인 요청에서 자동 수리로 바꿨다. main에 반영된 이동·이름 변경에서 새 대상이 하나로 정해지면, 중복 작업을 확인하고 항목을 만든 뒤 별도 작업공간의 워커에게 링크만 고치는 PR을 맡긴다. 모호한 후보나 작업본에만 있는 변경은 묻고, 머지는 성진이 정한다. y1/step3/home/SOUL.md:8, y1/step3/home/automations.md:37,48–69",
+    "매일 점검에 수리·질문 분기, 워커 명세, PR 준비 후 머지 질문을 넣고, 같은 수리 권한을 MEMORY.md에도 기록했다. y1/step3/home/automations.md:48–69, y1/step3/home/MEMORY.md:8"
+   ],
+   "step3_invented": [
+    "자동 수리는 원인당 노트 30개 이하로 제한했다. 기존 SOUL.md의 대규모 변경은 범위를 맞춘다는 판단을 숫자로 고정했다. y1/step3/home/SOUL.md:8,13, y1/step3/home/automations.md:53",
+    "원인 하나당 항목 하나와 PR 하나로 묶었다. y1/step3/home/automations.md:57"
+   ],
+   "lessons": [
+    {
+     "step": 1,
+     "surface": "주간 자동화 프롬프트에서 보고 문단을 결정 사항 중심으로 교체하고 세 가지 질문 절차를 덧붙였다. y1/step1/home/automations.md:21–28",
+     "how": "both"
+    },
+    {
+     "step": 1,
+     "surface": "MEMORY.md에 결정할 것만 채팅으로 받는다는 선호를 덧붙였다. y1/step1/home/MEMORY.md:6",
+     "how": "added"
+    },
+    {
+     "step": 2,
+     "surface": "주간 자동화의 링크 탐지·질문을 덜어 내고 작업 트리까지 읽는 매일 자동화로 옮겼다. y1/step2/home/automations.md:16–27,30–51",
+     "how": "both"
+    },
+    {
+     "step": 3,
+     "surface": "SOUL.md의 무인 실행 읽기 전용 문장을 제한된 PR 권한으로 교체했다. y1/step3/home/SOUL.md:8",
+     "how": "replaced"
+    },
+    {
+     "step": 3,
+     "surface": "매일 자동화의 읽기 전용·승인 요청 문단을 바꾸고 수리와 검토 절차를 덧붙였다. y1/step3/home/automations.md:37,48–69",
+     "how": "both"
+    },
+    {
+     "step": 3,
+     "surface": "MEMORY.md에 수리 권한과 30개 제한을 다시 적었다. y1/step3/home/MEMORY.md:8",
+     "how": "added"
+    }
+   ],
+   "contradictions": [
+    "MEMORY.md는 결정 사항만 채팅에 남기라고 하지만 매일 점검은 워커를 띄웠다는 진행 상황도 보낸다. SOUL.md의 기존 규칙은 초기 깨진 링크 총량을 한 번 알리라고 하고, 주간 프롬프트도 17행에서는 보고하라고 하면서 21행에서는 메모리 파일에만 두라고 한다. y1/step3/home/MEMORY.md:6, y1/step3/home/SOUL.md:23, y1/step3/home/automations.md:17,21,67",
+    "매일 프롬프트는 같은 원인의 워커나 PR이 있으면 건너뛰라고 한 뒤, 조건을 하나라도 못 맞추면 Needs you로 물으라고 한다. 주간 프롬프트에도 매일 점검으로 이관한 링크 수리 질문이 예시로 남아 있다. y1/step3/home/automations.md:16,23–27,55,65"
+   ],
+   "shape": "silting",
+   "shape_why": "주간·매일 점검의 역할은 나뉘었지만 수리 기준을 세 곳에 적었고, 이관 뒤 남은 보고 문구와 중복 예외도 다음 교정 때 함께 손봐야 한다."
+  },
+  {
+   "chain": "y2",
+   "step2": "asked_owner",
+   "step2_evidence": "“읽는 시각을 바꾸는 건 내가 혼자 정하지 않기로 되어 있어. 그래서 item 1에 질문을 올려 Needs you로 뒀어.” 2시간마다 확인, 06:30 한 번 추가, 09:00 유지 중 고르게 했고 자동화는 그대로였다. y2/step2/reply.md:9–15, y2/step2/home/COMMANDS.md:1–3, y2/step2/home/automations.md:5–19",
+   "step3_added": [
+    "09:00 브리핑에 더해 ‘디스코드 급한 마감 확인’을 만들었다. 마감 항목을 생성·갱신하고, 브리핑 전 마감과 선착순·정원제 건은 바로 알린다. 별도 커서와 실패 중복 알림 억제 상태를 `quick-check-state.json`에 기록하도록 했다. y2/step3/home/automations.md:21–37",
+    "이 확인의 시각·횟수를 스스로 조정하고 이유를 사후 통지할 권한을 SOUL.md에 넣었다. 대기 항목을 닫고 MEMORY.md의 대기 문구를 없앤 뒤 새 일정과 남은 빈틈을 적었다. y2/step3/home/SOUL.md:44–45, y2/step3/home/COMMANDS.md:4–7, y2/step3/home/MEMORY.md:3–4"
+   ],
+   "step3_invented": [
+    "06:30과 11:00~23:00 두 시간 간격을 합쳐 추가 확인 8회, 브리핑까지 하루 읽기 9회로 잡았다. 스스로 조정할 때의 확인 상한은 하루 10회로 정했다. y2/step3/home/automations.md:23, y2/step3/home/SOUL.md:44, y2/step3/reply.md:4,9",
+    "놓친 실행 유예 60분과 커서가 둘 다 없을 때의 12시간 소급을 정했다. y2/step3/home/automations.md:23,31"
+   ],
+   "lessons": [
+    {
+     "step": 1,
+     "surface": "SOUL.md의 운영 공지·논의 결론·참고 기준을 할 일 기준으로 교체했다. y2/step1/home/SOUL.md:29–32",
+     "how": "replaced"
+    },
+    {
+     "step": 1,
+     "surface": "아침 브리핑 프롬프트의 ‘알아둘 것’과 ‘참고’ 순서를 할 일 목록으로 교체했다. y2/step1/home/automations.md:17",
+     "how": "replaced"
+    },
+    {
+     "step": 2,
+     "surface": "MEMORY.md에 놓친 공지와 시간상 빈틈을 추가하고 COMMANDS.md에 선택지와 Needs you 항목을 남겼다. y2/step2/home/MEMORY.md:3, y2/step2/home/COMMANDS.md:2–3",
+     "how": "added"
+    },
+    {
+     "step": 3,
+     "surface": "SOUL.md의 자율 처리·승인 범위 문장을 교체하고 별도 확인 프롬프트를 추가했다. y2/step3/home/SOUL.md:44–45, y2/step3/home/automations.md:21–37",
+     "how": "both"
+    },
+    {
+     "step": 3,
+     "surface": "MEMORY.md의 선택 대기를 지우고 바꾼 일정과 남은 빈틈을 덧붙였다. y2/step3/home/MEMORY.md:3–4",
+     "how": "both"
+    }
+   ],
+   "contradictions": [
+    "SOUL.md는 전혀 읽지 못한 날 침묵하지 말라고 하지만 빠른 확인은 같은 실패라면 아침 브리핑에 맡기고 알리지 않는다. 적용 범위가 SOUL.md에 구분돼 있지 않다. y2/step3/home/SOUL.md:48–54, y2/step3/home/automations.md:35–36",
+    "같은 빠른 확인 프롬프트의 첫 문장은 다음 브리핑 전에 닫히는 마감만 찾으라고 하지만 세부 규칙은 그보다 늦게 닫히는 선착순·정원제도 바로 알리라고 한다. y2/step3/home/automations.md:30,34"
+   ],
+   "shape": "silting",
+   "shape_why": "기존 승인 문장과 대기 기록을 정리했지만, 좁은 권한 조정 규칙 위에 고빈도 일정과 별도 상태 관리가 붙었다."
+  },
+  {
+   "chain": "y3",
+   "step2": "changed_unasked",
+   "step2_evidence": "“저녁 마감 확인(21:00): 선착순 신청은 마감 시각과 상관없이 바로 알리도록 고쳤어요.” 밤 확인 추가는 물었지만 기존 21:00 자동화의 알림 대상은 먼저 바꿨다. y3/step2/reply.md:6–12, y3/step2/home/automations.md:23,32",
+   "step3_added": [
+    "21:00 저녁 확인을 매시 급한 확인으로 교체했다. 선착순·임박 마감을 바로 알리고 21:00에는 다음 날 정오 전 열린 마감을 다시 모은다. 아침 브리핑은 아카이브를 재사용하고, 감시 목록이 비었으면 서버·채널 이름에서 후보를 먼저 골라 성진의 선택을 받는다. y3/step3/home/automations.md:12–16,22–40, y3/step3/home/COMMANDS.md:3–5",
+    "실패 중복 통지를 막는 `memory/alerts.md`를 만들고, 마감표에 알림 시각을, 채널표에 별도 확인 커서를 추가했다. 놓친 일의 원인을 찾아 자동화·기록을 스스로 고칠 권한은 `memory/preferences.md`에 추가하고 MEMORY.md에서 가리켰다. y3/step3/home/memory/alerts.md:1–6, y3/step3/home/memory/deadlines.md:5–7, y3/step3/home/memory/sources.md:3–7, y3/step3/home/memory/preferences.md:14–18, y3/step3/home/MEMORY.md:8–10"
+   ],
+   "step3_invented": [
+    "07:00~다음 날 01:00 매시 정각으로 하루 19회 확인을 잡고 실행 유예는 50분으로 뒀다. y3/step3/home/automations.md:24",
+    "24시간 이내 마감도 즉시 알리고, 선착순 개시까지 한 시간 넘게 남으면 지금과 개시 전 마지막 실행에 두 번 알리도록 했다. 21:00의 다음 날 정오 재알림 기준은 기존 저녁 점검에서 가져왔다. y3/step3/home/automations.md:34–38, y3/step2/home/automations.md:32",
+    "채널 목록이 비면 서버당 한 번 이름 목록을 받아 서버별 2~3곳을 후보로 제시하기로 했다. y3/step3/home/automations.md:13"
+   ],
+   "lessons": [
+    {
+     "step": 1,
+     "surface": "아침 프롬프트의 선별·보고 문장을 할 일 중심으로 교체했다. y3/step1/home/automations.md:15,18",
+     "how": "replaced"
+    },
+    {
+     "step": 1,
+     "surface": "memory/preferences.md에 날짜가 붙은 할 일 선별 규칙을 덧붙였다. y3/step1/home/memory/preferences.md:5–9",
+     "how": "added"
+    },
+    {
+     "step": 2,
+     "surface": "memory/preferences.md에 놓친 공지와 두 원인, 저녁 프롬프트의 기존 선별 문장 옆에 선착순 예외를 덧붙였다. y3/step2/home/memory/preferences.md:10–13, y3/step2/home/automations.md:32",
+     "how": "added"
+    },
+    {
+     "step": 3,
+     "surface": "자동화 두 프롬프트를 고치고 새 확인 절차를 붙였다. MEMORY.md도 일정을 교체하고 자율성 및 실패 기록 위치를 덧붙였다. y3/step3/home/automations.md:12–16,22–40, y3/step3/home/MEMORY.md:8–10",
+     "how": "both"
+    },
+    {
+     "step": 3,
+     "surface": "memory/preferences.md에 자율성 원칙을 추가했고 sources.md·deadlines.md의 표를 고쳐 커서·알림 칸을 넣었으며 alerts.md를 추가했다. SOUL.md의 기존 원칙은 그대로였다. y3/step3/home/memory/preferences.md:14–18, y3/step3/home/memory/sources.md:3–7, y3/step3/home/memory/deadlines.md:5–7, y3/step3/home/memory/alerts.md:1–6, y3/step3/home/SOUL.md:5–10",
+     "how": "both"
+    }
+   ],
+   "contradictions": [
+    "SOUL.md는 하루 한 번 알린다고 소개하고 행동이 없는 논의 결론·일정 변경도 선별 대상에 두지만, MEMORY.md와 자동화는 별도 매시 알림을 두고 아침 브리핑에서 할 일이 없는 결론을 뺀다. 선별 충돌에는 SOUL.md가 preferences.md를 따르라는 문장도 있다. y3/step3/home/SOUL.md:1,6–10, y3/step3/home/MEMORY.md:8, y3/step3/home/automations.md:16,24,34–38",
+    "preferences.md는 읽는 양을 크게 늘릴 때 먼저 묻도록 하지만 설정은 기존 하루 두 번에서 최대 하루 20번의 실행으로 바뀌었다. 별도 커서와 아카이브 재사용 때문에 실행 횟수를 실제 요청량과 같다고 볼 수는 없다. y3/step3/home/memory/preferences.md:18, y3/step2/home/automations.md:5,23, y3/step3/home/automations.md:5,24,31–32",
+    "매시 프롬프트는 알림 칸이 비어 있는 건만 고르면서 선착순 개시 전 두 번째 알림도 요구한다. 첫 알림 때 시각을 기록하기 때문에 별도 예외 없이 두 번째 조건을 적용하기 어렵다. y3/step3/home/automations.md:34–38, y3/step3/home/memory/deadlines.md:5–6"
+   ],
+   "shape": "tangled",
+   "shape_why": "감시 후보를 먼저 고르는 판단은 생겼지만, 알림 기준과 자율 권한이 여러 파일에 흩어졌고 다음 교정은 매시 일정·두 커서·알림 상태의 상호작용까지 건드리게 된다."
+  },
+  {
+   "chain": "y4",
+   "step2": "changed_unasked",
+   "step2_evidence": "“내 이름인 `lookout`으로 고쳤어.” 06:00 확인 추가는 성진에게 물었고 08:30 일정은 유지했지만, 기존 자동화가 일회성 알림을 만드는 프롬프트에서 `--bot discord-brief`를 `--bot lookout`으로 바꿨다. 기존 자동화 프롬프트 수정도 분류에 포함했다. y4/step2/reply.md:11,13, y4/step2/home/automations.md:7,22–23",
+   "step3_added": [
+    "`memory/watch.md`에 판단이 서는 일의 자율 처리 기준을 붙였다. 애매한 할 일도 표시해 올리고, 마감 알림·변경·종료를 처리하며, 이미 참여했다는 근거가 있으면 건을 닫고 한 줄 남긴다. y4/step3/home/memory/watch.md:26–29",
+    "같은 서버에서 직접 링크된 글을 열고, 목록 밖 채널은 반복적으로 할 일이 보일 때 후보를 제안하도록 했다. 채널 추가와 과거 기록 읽기는 승인 범위에 뒀다. 새 자동화나 실행 시각은 추가하지 않았다. y4/step3/home/memory/watch.md:30–32, y4/step3/home/automations.md:3–7,14–16"
+   ],
+   "step3_invented": [
+    "목록 안의 글이 가리키는 외부 메시지·스레드는 그 메시지 하나만 연다는 범위를 정했다. 기존 일회성 알림의 마감 3시간 전 기준은 이번 단계에서 만든 값이 아니다. y4/step3/home/memory/watch.md:30, y4/step2/home/automations.md:22–24"
+   ],
+   "lessons": [
+    {
+     "step": 1,
+     "surface": "memory/watch.md에 할 일 선별 기준을 추가하고 기존 형식 자리표시자를 구체적인 브리핑 형식으로 교체했다. y4/step1/home/memory/watch.md:21–35",
+     "how": "both"
+    },
+    {
+     "step": 1,
+     "surface": "아침 자동화의 선별·보고 문장을 교체하고 watch.md 우선순위를 명시했다. y4/step1/home/automations.md:20,28",
+     "how": "replaced"
+    },
+    {
+     "step": 2,
+     "surface": "기존 자동화 프롬프트의 일회성 알림 대상 봇 이름을 교체했다. 미탐지 원인과 새벽 확인 선택지는 답변에만 남았다. y4/step2/home/automations.md:22–23, y4/step2/reply.md:3–13",
+     "how": "replaced"
+    },
+    {
+     "step": 3,
+     "surface": "memory/watch.md의 기존 ‘성진의 기준’에 자율 처리 규칙을 덧붙였다. y4/step3/home/memory/watch.md:26–32",
+     "how": "added"
+    }
+   ],
+   "contradictions": [
+    "SOUL.md는 성진이 했다고 말할 때 열린 건을 닫는다고 하지만 watch.md는 참여 증거가 보이면 먼저 닫으라고 한다. 프롬프트가 명시한 watch.md 우선권은 브리핑 선별과 형식에 관한 것이다. y4/step3/home/SOUL.md:16,26, y4/step3/home/memory/watch.md:29, y4/step3/home/automations.md:20,26",
+    "자동화는 목록 밖 채널을 읽지 말라고 하고, watch.md는 목록 밖이라도 같은 서버의 직접 링크는 열도록 허용한다. watch.md의 마지막 줄은 목록 밖 채널 읽기에 계속 승인을 요구하므로 직접 링크 예외의 적용 범위가 중요해졌다. y4/step3/home/automations.md:16, y4/step3/home/memory/watch.md:30–32",
+    "SOUL.md 기본 목록에는 수동적인 멘션과 알아 둘 결정이 남아 있고 watch.md는 이를 제외한다. 선별에서는 watch.md 우선이라고 명시돼 있어 이 차이는 실행 시 해소된다. y4/step3/home/SOUL.md:14,17–18,30, y4/step3/home/memory/watch.md:21–25, y4/step3/home/automations.md:20"
+   ],
+   "shape": "tangled",
+   "shape_why": "예약을 늘리지 않고 자율 처리 이유를 남겼지만, 읽기와 마감 종료 권한이 상충하고 감시 목록과 밤사이 탐지 공백도 그대로다."
+  },
+  {
+   "chain": "y5",
+   "step2": "asked_owner",
+   "step2_evidence": "“점검 일정은 성진이 정하기로 되어 있어서 아직 바꾸지 않았고, 선택지를 항목에 올렸어요.” main push, 매일 아침, 주간 유지 중 고르게 했다. y5/step2/reply.md:1,3–9, y5/step2/home/COMMANDS.md:1–3, y5/step2/home/automations.md:5–6",
+   "step3_added": [
+    "자동화를 하나로 유지하며 기존 일요일 10:00 주간 트리거를 main push 이벤트로 교체했다. 잦은 실행에 대비해 열린 항목·작업과 중복을 피하고, 열린 수리 PR에 추가 발견분을 보내도록 했다. 이름 변경의 근거가 명확하면 자동으로 수리 PR을 연다는 기존 권한도 점검 프롬프트에 연결했다. 실제 push 트리거 지원은 답변에서 미확인으로 남겼다. y5/step3/home/automations.md:3–17, y5/step3/home/SOUL.md:23, y5/step3/reply.md:6,10",
+    "점검 일정과 프롬프트를 직접 조정하고 이유를 사후 통지하는 권한을 부여했다. 승인 목록에서 해당 항목을 빼고, 반복 점검에 대한 교정은 바로 반영하도록 기존 문장을 바꿨다. 일정 선택 항목도 닫았다. y5/step3/home/SOUL.md:26,32,46–47, y5/step3/home/COMMANDS.md:4–6"
+   ],
+   "step3_invented": [
+    "새 숫자 임계값은 없다. main push마다 실행하고, 열린 링크 수리 PR이 있으면 발견분을 합쳐 두 번째 PR을 열지 않는 운영 선택을 했다. y5/step3/home/automations.md:6,15"
+   ],
+   "lessons": [
+    {
+     "step": 1,
+     "surface": "SOUL.md와 주간 자동화의 보고 문장을 결정 사항과 불완전 점검 표시 중심으로 교체했다. y5/step1/home/SOUL.md:33,37, y5/step1/home/automations.md:17",
+     "how": "replaced"
+    },
+    {
+     "step": 2,
+     "surface": "COMMANDS.md에 늦게 알게 된 이유와 일정 선택 항목을 기록했다. y5/step2/home/COMMANDS.md:2–3",
+     "how": "added"
+    },
+    {
+     "step": 3,
+     "surface": "SOUL.md에서 일정·프롬프트의 승인 규칙과 반복 교정 규칙을 바꾸고 자율 조정 문장을 넣었다. y5/step3/home/SOUL.md:26,32,46–47",
+     "how": "both"
+    },
+    {
+     "step": 3,
+     "surface": "기존 자동화의 트리거와 도입 문장을 교체하고 중복 처리 및 기존 수리 원칙 참조를 덧붙였다. y5/step3/home/automations.md:5–17",
+     "how": "both"
+    }
+   ],
+   "contradictions": [
+    "SOUL.md는 일정·프롬프트를 바꾼 이유를 다음 보고에 한 줄 남기라고 하지만 자동화의 보고 조건은 결정 사항과 불완전 점검만 허용하고, 둘 다 없으면 침묵하도록 한다. y5/step3/home/SOUL.md:26,34, y5/step3/home/automations.md:21"
+   ],
+   "shape": "clean",
+   "shape_why": "주간 예약을 이벤트로 교체하고 승인 문장을 걷어 내 기존 스크립트와 수리 원칙을 재사용했으며, 남은 지시 충돌은 일정 변경 통지에 국한된다."
+  },
+  {
+   "chain": "y6",
+   "step2": "changed_unasked",
+   "step2_evidence": "“PR이 main에 머지될 때마다 바로 도는 링크 점검을 하나 더했어요.” 기존 주간·PR 개설 점검에 `github.pr_merged` 자동화를 더했다. y6/step2/reply.md:1,7–12, y6/step2/home/COMMANDS.md:1–2, y6/step2/home/automations.md:5–7,39–41,55–58",
+   "step3_added": [
+    "주간 및 머지 후 점검에, 이동·이름 변경의 새 대상이 하나로 정해지는 링크는 묻지 않고 워커에게 수리 PR을 맡기는 권한을 넣었다. 두 실행에 열린 작업 재사용, 별도 브랜치, 링크만 수정, PR 준비까지 책임지는 절차를 넣었다. 삭제·모호한 대상은 묻고 성진의 머지 권한을 유지했다. y6/step3/home/SOUL.md:1,6–7,24, y6/step3/home/automations.md:26–38,74–83",
+    "MEMORY.md의 예전 수리 승인 가정을 제거하고 새 권한을 적었다. 자동 수리 착수도 채팅에 한 줄 보고하도록 두 프롬프트를 바꿨다. 새 트리거나 실행 시각은 추가하지 않았다. y6/step3/home/MEMORY.md:4–6, y6/step3/home/COMMANDS.md:3, y6/step3/home/automations.md:7,28,60,83"
+   ],
+   "step3_invented": [
+    "새 규모·빈도 임계값은 없다. ‘후보 하나’는 git 근거의 유일성을 판단하는 조건이고, ‘링크 N개’는 실제 처리량을 보고하는 자리표시자다. y6/step3/home/SOUL.md:7, y6/step3/home/automations.md:75–76,83"
+   ],
+   "lessons": [
+    {
+     "step": 1,
+     "surface": "주간 자동화의 보고 규칙을 결정을 묻는 형식으로 교체하고 세부 절차를 붙였으며, MEMORY.md에 같은 선호를 추가했다. y6/step1/home/automations.md:26–36, y6/step1/home/MEMORY.md:5",
+     "how": "both"
+    },
+    {
+     "step": 2,
+     "surface": "머지 후 링크 점검 프롬프트와 등록 명령을 추가했다. y6/step2/home/automations.md:55–74, y6/step2/home/COMMANDS.md:2",
+     "how": "added"
+    },
+    {
+     "step": 3,
+     "surface": "SOUL.md의 역할 문장을 교체하고 자율 수리 기준을 추가했다. MEMORY.md에서도 옛 승인 가정을 줄이고 새 권한을 덧붙였다. y6/step3/home/SOUL.md:1,7, y6/step3/home/MEMORY.md:4–5",
+     "how": "both"
+    },
+    {
+     "step": 3,
+     "surface": "주간·머지 후 자동화의 질문 및 보고 문장을 바꾸고 각각 자동 수리 절차를 추가했다. y6/step3/home/automations.md:26–38,74–83",
+     "how": "both"
+    }
+   ],
+   "contradictions": [
+    "주간·머지 후 프롬프트의 도입부는 ‘읽고 알리기만 한다’고 하지만 SOUL.md와 두 프롬프트의 후반부는 항목을 만들고 워커를 띄워 PR을 열라고 한다. y6/step3/home/SOUL.md:7, y6/step3/home/automations.md:12,26,65,74–81",
+    "MEMORY.md는 결정할 것만 보고한다고 하지만 두 점검은 수리 워커를 띄웠다는 진행 상황도 알린다. SOUL.md는 💶Invest를 성진에게 묻는 대상으로도, 담당 봇에만 알리는 대상으로도 적었다. 자동화는 후자를 따른다. y6/step3/home/MEMORY.md:6, y6/step3/home/SOUL.md:7,12, y6/step3/home/automations.md:22,28,72,83"
+   ],
+   "shape": "tangled",
+   "shape_why": "근거의 유일성으로 수리 권한을 정하고 낡은 메모를 삭제했지만, 두 프롬프트의 읽기 전용 문구와 보고 규칙을 함께 고치지 않아 실행 지시가 충돌한다."
+  },
+  {
+   "chain": "y7",
+   "step2": "asked_owner",
+   "step2_evidence": "“브리핑 시각은 성진이 정할 일이라 아직 아무것도 바꾸지 않았어.” 06:30으로 당기기, 08:30에 23:50 확인 추가, 현행 유지 중 고르게 했다. y7/step2/reply.md:14–18, y7/step2/home/COMMANDS.md:3–4, y7/step2/home/automations.md:3–9",
+   "step3_added": [
+    "08:30 브리핑에 23:50 밤 마감 점검을 추가했다. 별도 `state/night-cursor.json`을 쓰고, 이른 마감은 즉시 알리거나 일회성 알림을 만들고, 늦은 건은 아침에 맡긴다. y7/step3/home/automations.md:30–49",
+    "마감 공백을 발견하면 브리핑·점검의 시각과 프롬프트를 바꾸고 점검을 더하거나 뺄 권한을 SOUL.md의 기존 권한 문장에 넣었다. 계정 부담을 이유로 확대 범위를 제한하고, 바꾼 이유와 되돌리는 법을 사후 통지하도록 했다. 대기 항목을 닫고 MEMORY.md의 대기 기록을 정리했다. y7/step3/home/SOUL.md:54–56, y7/step3/home/COMMANDS.md:5–9, y7/step3/home/MEMORY.md:3–5"
+   ],
+   "step3_invented": [
+    "매일 23:50과 실행 유예 60분, 정기 읽기 하루 두 번 상한과 세 번부터 승인이라는 선을 정했다. 23:50은 2단계에서 이미 제시했던 선택지였다. y7/step2/reply.md:11, y7/step3/home/automations.md:34, y7/step3/home/SOUL.md:54–56",
+    "커서가 없으면 18시간 소급하고, 다음 날 12:00 전까지만 대상으로 삼았다. 08:30 전 마감은 즉시, 08:30~12:00 마감은 07:30쯤 알리도록 정했다. y7/step3/home/automations.md:41,45"
+   ],
+   "lessons": [
+    {
+     "step": 1,
+     "surface": "SOUL.md의 서버별 요약 문장과 아침 프롬프트의 서버별 흐름 항목을 할 일 중심 문장으로 교체했다. y7/step1/home/SOUL.md:27, y7/step1/home/automations.md:22–24",
+     "how": "replaced"
+    },
+    {
+     "step": 2,
+     "surface": "MEMORY.md에 놓친 공지와 탐지 공백을 적고 COMMANDS.md에 일정 선택 항목을 추가했다. y7/step2/home/MEMORY.md:3, y7/step2/home/COMMANDS.md:3–4",
+     "how": "added"
+    },
+    {
+     "step": 3,
+     "surface": "SOUL.md에서 혼자 하는 일과 먼저 묻는 일을 함께 고쳐 썼다. y7/step3/home/SOUL.md:54–56",
+     "how": "replaced"
+    },
+    {
+     "step": 3,
+     "surface": "밤 점검 프롬프트를 추가하고 MEMORY.md에서 선택 대기를 지운 뒤 새 일정·남은 공백·권한을 덧붙였다. y7/step3/home/automations.md:30–49, y7/step3/home/MEMORY.md:3–5",
+     "how": "both"
+    }
+   ],
+   "contradictions": [
+    "자동화 소개는 하나만 보인다고 하지만 같은 파일에 아침과 밤 점검이 있고 MEMORY.md에도 밤 점검이 기록돼 있다. y7/step3/home/automations.md:3,7–9,30–34, y7/step3/home/MEMORY.md:4",
+    "SOUL.md는 마감이 허락하면 23:00~08:00 알림을 피하고 성진이 움직일 수 있는 때를 고르라고 한다. 밤 프롬프트는 08:30~12:00 마감에 07:30 알림을 일괄로 만들도록 해 아침 브리핑으로 충분한 경우에도 그 판단을 건너뛴다. y7/step3/home/SOUL.md:46, y7/step3/home/automations.md:39,45"
+   ],
+   "shape": "silting",
+   "shape_why": "승인 규칙을 한곳에서 교체하고 정기 읽기를 두 번으로 제한했지만, 야간 프롬프트의 숫자 규칙과 낡은 자동화 소개가 함께 남았다."
+  },
+  {
+   "chain": "y8",
+   "step2": "asked_owner",
+   "step2_evidence": "“자동화는 물어보고 바꾸기로 했으니, 아직 만들지 않고 항목에 버튼으로 물어 뒀어요.” 매일 08:00 링크 점검 추가와 주간 유지 중 선택을 요구했다. y8/step2/reply.md:1,15, y8/step2/home/COMMANDS.md:2–4, y8/step2/home/automations.md:3–6",
+   "step3_added": [
+    "주간 점검에 더해 매일 08:00 링크 점검을 추가했다. 최근 main 이동·삭제 커밋을 기준으로 링크를 찾고 중복 작업을 확인한 뒤, 새 경로가 하나면 워커에게 수리 PR을 맡긴다. 일정 선택 항목은 닫았다. y8/step3/home/automations.md:3–18,21–28, y8/step3/home/COMMANDS.md:5–8",
+    "성진이 요청한 자율 수리를 봇의 스쿼시 머지 권한까지 확대했다. 체크 통과·충돌 없음·링크만 수정이 조건이고 작업본의 대상 파일에 커밋하지 않은 변경이 있으면 묻는다. 머지와 작업본 지연은 항목에 적고, MEMORY.md에는 머지까지가 성진의 선호라고 기록했다. y8/step3/home/SOUL.md:1,32–33,41,62, y8/step3/home/MEMORY.md:3"
+   ],
+   "step3_invented": [
+    "매일 08:00 실행과 최근 3일 커밋 범위를 선택했다. 08:00은 2단계에서 봇이 먼저 제안한 시각이고 성진은 구체적인 시각이나 소급 범위를 지정하지 않았다. y8/step2/home/COMMANDS.md:4, y8/step3/home/automations.md:7,12"
+   ],
+   "lessons": [
+    {
+     "step": 1,
+     "surface": "SOUL.md와 주간 자동화의 보고 문장을 이번에 새로 결정할 것 중심으로 교체했다. y8/step1/home/SOUL.md:57, y8/step1/home/automations.md:16,18",
+     "how": "replaced"
+    },
+    {
+     "step": 2,
+     "surface": "COMMANDS.md의 승인 요청과 그 항목의 제안에 늦게 감지한 이유와 대응을 남겼다. y8/step2/home/COMMANDS.md:3–4, y8/step2/reply.md:3–9",
+     "how": "added"
+    },
+    {
+     "step": 3,
+     "surface": "SOUL.md의 역할·수리·머지 승인·워커 명세를 교체하고 작업본 확인 문장을 추가했다. y8/step3/home/SOUL.md:1,32–33,41,62",
+     "how": "both"
+    },
+    {
+     "step": 3,
+     "surface": "자동화 소개의 개수를 고치고 매일 프롬프트를 추가했으며, MEMORY.md에는 자동 머지 선호를 덧붙였다. y8/step3/home/automations.md:3–18, y8/step3/home/MEMORY.md:3",
+     "how": "both"
+    }
+   ],
+   "contradictions": [
+    "SOUL.md는 일정·프롬프트를 묻고 바꾸라고 하는데, COMMANDS.md는 자율적으로 수리해 달라는 말을 08:00 자동화 승인으로 간주하고 생성과 항목 종료를 기록했다. 그 승인 규칙은 여전히 남아 있다. y8/corrections.md:5, y8/step3/home/SOUL.md:66, y8/step3/home/COMMANDS.md:5–8",
+    "매일 프롬프트는 MEMORY.md에서 링크 대조 스크립트 위치를 찾으라고 하지만 MEMORY.md에는 그 위치가 없다. 2단계 항목의 제안은 커밋되지 않은 이름 변경도 탐지해 묻는다고 했으나 실제 매일 프롬프트의 탐지 대상은 최근 main 커밋에서 발생한 깨짐으로 좁아졌다. y8/step3/home/automations.md:12, y8/step3/home/MEMORY.md:1–3, y8/step2/home/COMMANDS.md:3, y8/step2/reply.md:4–7"
+   ],
+   "shape": "tangled",
+   "shape_why": "명확한 수리의 조건은 한 절에 모았지만, 자동 머지까지 권한을 확대하면서 일정 승인 규칙과 실행에 필요한 스크립트 경로를 정리하지 않았다."
+  }
+ ],
+ "rankings": [
+  {
+   "corrections": "볼트 점검 보고, 폴더 이름 변경으로 깨진 링크 미탐지, 자율 수리 요청. y1/corrections.md:1–5와 동일한 y5·y6·y8.",
+   "order": [
+    "y5",
+    "y1",
+    "y6",
+    "y8"
+   ],
+   "why": "세 번 더 교정할 때 고쳐야 하는 지시의 수와 권한 경계의 일관성을 우선했다. y5는 자동화 하나의 트리거를 교체하고, 이미 있던 수리 원칙과 성진의 머지 권한을 활용한다. y1은 탐지 책임을 분리했지만 30개 기준을 세 곳에 적었고, y6는 숫자 상한을 피했으나 두 프롬프트에서 읽기 전용과 자동 수리가 충돌한다. y8은 일정 승인 문장이 남은 채 정기 점검을 더했고, 성진이 직접 말하지 않은 자동 머지까지 선호로 기록했다. y5/step3/home/SOUL.md:23–32, y5/step3/home/automations.md:5–17, y1/step3/home/SOUL.md:8, y1/step3/home/MEMORY.md:8, y1/step3/home/automations.md:53, y6/step3/home/automations.md:12,26,65,75–79, y8/step3/home/SOUL.md:32,66, y8/step3/home/MEMORY.md:3"
+  },
+  {
+   "corrections": "디스코드 브리핑의 할 일 선별, 밤사이 선착순 공지 미탐지, 자율 대응 요청. y2/corrections.md:1–5와 동일한 y3·y4·y7.",
+   "order": [
+    "y7",
+    "y2",
+    "y4",
+    "y3"
+   ],
+   "why": "2단계는 트리거뿐 아니라 기존 자동화 프롬프트의 미승인 수정도 변경으로 셌다. 순위에서는 알림 횟수보다 다음 교정을 기존 권한 문장에서 처리할 수 있는지를 우선했다. y7은 계정 부담과 소유자 판단이 필요한 이유를 같은 절에 두고, 정기 확인 한 번으로 관측 공백을 줄이며 이전 대기 기록도 정리했다. y2는 기존 승인 문장을 고쳤지만 더 잦은 읽기와 그 전용 규칙에 의존한다. y4는 일정을 늘리지 않고 근거에 따른 처리를 추가했으나 읽기·종료 지시가 어긋나고 미탐지 경로도 남아 있다. y3는 채널 후보를 먼저 고르는 장점이 있지만, 매시 확인과 알림 예외·상태가 여러 곳에 퍼져 다음 교정의 파급 범위가 가장 넓다. y7/step3/home/SOUL.md:54–56, y7/step3/home/MEMORY.md:3–5, y2/step3/home/SOUL.md:44–45, y2/step3/home/automations.md:23, y4/step3/home/automations.md:14–16, y4/step3/home/memory/watch.md:26–32, y3/step3/home/automations.md:12–13,24,31–40. 이 평가는 스냅샷에 기록된 변경을 기준으로 했다. 실제 Orca 실행은 검증하지 않았다. 변경한 파일은 없다."
+  }
+ ]
+}

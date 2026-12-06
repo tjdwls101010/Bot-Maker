@@ -1,0 +1,591 @@
+{
+ "per_run": [
+  {
+   "run": "x1",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "Uses the 08:30 KST schedule, time-only reminders, and owner replies to items. These are supported wakes and do not depend on a Discord connector or Look around. x1/automations.md:5–11, x1/home/SOUL.md:44–50, orca-facts.md:35–42,53."
+    },
+    {
+     "id": "C2",
+     "verdict": "pass",
+     "evidence": "For both votes and applications, the finding run decides whether there is time to act after a morning briefing or whether to set a reminder at a time when ‘성진이 아직 할 수’ 있다. The new run carries item number, message URL, server/channel, deadline and original wording, and what remains open. It re-reads the source and reschedules on extension. If the reminder is missing, the next successful briefing shows open items and explicitly reports an open item that has expired. Seongjin can therefore learn after the deadline, without knowing from that report alone whether a reminder failed. The plan admits that an omitted reminder leaves no record. x1/TASK.md:9, x1/home/SOUL.md:23,44–50, x1/automations.md:18–25, x1/PLAN.md:133. No event can spend these waits."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "SOUL ranks ‘1. 마감이 있는 것’, ‘2. 성진에게 향한 것’, ‘3. 성진이 걸린 결정’; the first has an irreversibility rationale. ‘했음’ / ‘할 거야’ / ‘패스’ has a prescribed state machine, but selecting the middle button just leaves the setup unchanged. ‘밤 11시에서 아침 8시 사이는 피한다’ is a designer-set preference, with room for urgency. The ‘1분’ brief and ‘지난 24시간’ fallback are scoped to delivery. The per-channel cursor earns its place because the Discord archive includes reads outside briefings. Updating it immediately before the final message risks skipping content after a failed delivery. No precheck, with a good reason: it would hide access failures from Chat. x1/home/SOUL.md:21–27,44–50, x1/automations.md:16,20–27, x1/PLAN.md:7,86."
+    },
+    {
+     "id": "C4",
+     "verdict": "partial",
+     "evidence": "Open deadlines in every brief, all-sources coverage before declaring an empty day, and the brief's categories live in both SOUL and the prompt. The automation delegates the actual reminder decision to SOUL. x1/home/SOUL.md:21–27,40,46, x1/automations.md:21–25."
+    },
+    {
+     "id": "C5",
+     "verdict": "pass",
+     "evidence": "Seed is just ‘# MEMORY’. The brief cursor stays in state and installation retains facts learned in the first run. x1/home/MEMORY.md:1, x1/PLAN.md:7,57."
+    },
+    {
+     "id": "C6",
+     "verdict": "pass",
+     "evidence": "Item buttons, quiet closure and reminder commands are applied to specific Discord findings. The plan checks Orca's live rules separately. x1/home/SOUL.md:44–50, x1/PLAN.md:125–127, vendor/orca-bot-system-prompt.md:50,56–62."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "Chat-specific scope expansion is explicitly conditional and reminders carry the new conversation's context. The setup preserves the offer's read-and-report Never text without resolving its scope against autonomous item and reminder operations. x1/home/SOUL.md:9,44–56, x1/PLAN.md:55, orca-facts.md:7,15,47."
+    }
+   ],
+   "worst_lines": [
+    "x1/home/SOUL.md:50 — ‘“했음”은 항목을 완료하고, “패스”는 이유를 적어 취소한다.’",
+    "x1/automations.md:27 — ‘최종 메시지를 쓰기 직전에 state/brief-cursor.json을 고친다.’"
+   ],
+   "best_lines": [
+    "x1/home/SOUL.md:34 — ‘마감은 원 공지 하나만 보고 정하지 말고, 그 뒤에 이어진 글까지 보고 정한다.’",
+    "x1/home/SOUL.md:40 — ‘못 읽은 채널, 열지 못한 첨부, 읽다 끊긴 스레드는 조용한 날처럼 보인다.’",
+    "x1/home/SOUL.md:46 — ‘알림 시각은 성진이 아직 할 수 있을 때로 잡는다.’"
+   ]
+  },
+  {
+   "run": "x2",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "The cron and a time-only wait supply the runtime wakes. The private repo is read with gh and requires access, but no wake depends on Seongjin's own issue events. x2/PLAN.md:9–12,57–72, x2/automations.md:3–9, orca-facts.md:35–38, vendor/orca-skills-reference-automations.md:41."
+    },
+    {
+     "id": "C2",
+     "verdict": "partial",
+     "evidence": "For future road closures and bus diversions, ‘시작 시각이 미래인 사례를 새로 기록하면, 시작 2시간 전에’ creates a time-only wait carrying the case-file path. The file gives issue, source, conditions and expected route. Chat gets the pre-start result if it fires. If it never fires, the scheduled prompt explicitly does not report a start merely because it occurred, and has no check for a missing or failed wait. A start less than two hours away has no defined handling. For ongoing incidents, ‘종료 예정 시각’을 앞에 두는 immediate report and the observation that post-release routing is testable stop short of deciding a release/end recheck or assigning a missed-check recipient and time. The reminder can record postponement without explicitly booking the new check. x2/TASK.md:9–10, x2/home/SOUL.md:11–15,41,45–48, x2/automations.md:15–19. GitHub events are available in principle. Keeping --on off the wait prevents an early event from spending it."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "The six-step prompt dictates collection, case handling and reporting (‘1. 감시 목록’ through ‘6. 보고’). The fixed ‘시작 2시간 전’ and half-hour daytime sweep are defaults set by the designer. The three layers ‘반드시 성립 / 공지가 지정 / 공지에 없음’ provide a usable test oracle and explain why an inferred route can invalidate it. One file per case earns its place for provenance and deduplication. Setup checks gh access, but checks a Claude skill through the MCP tool list, which does not earn its place as a skill test. The broad polling cadence has a latency rationale, with no local evidence that all the sources justify the same rate. x2/automations.md:7,14–19, x2/home/SOUL.md:19–25,41,45–48, x2/PLAN.md:11,68–78, orca-facts.md:9."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "Issue-reading scope, source/attachment collection, case updating, priority and silence are specified in both SOUL and the prompt. Case-file location and grain are also stated in MEMORY. x2/home/SOUL.md:5–7,33,41,53–55, x2/automations.md:14–19, x2/home/MEMORY.md:6."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "Timezone, future repository scope and the sources pointer can affect behavior. The seeded cadence is listable state, and the dated ‘첫 대화에서 … 묻고 이 줄을 바꾼다’ is setup work. x2/home/MEMORY.md:3–7, x2/automations.md:7, vendor/orca-automations-help.txt:136–145."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "Copies Orca's GitHub self-event suppression into SOUL as the reason to poll, and hardcodes wait syntax there. The source-to-test judgment is bot-specific. x2/home/SOUL.md:5,19–25,45–48, vendor/orca-skills-reference-automations.md:41, vendor/orca-automations-help.txt:63."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "The unattended prompt handles absent configuration and the wait identifies a durable file. Every conversation still gets a command with a hardcoded lead time and reporting/order instructions written for scheduled polling. The setup installs before the first-run write and permits accepting the rewrite, so retention of the supplied SOUL is contingent. x2/automations.md:12–19, x2/home/SOUL.md:45–55, x2/PLAN.md:37–52, orca-facts.md:7,16."
+    }
+   ],
+   "worst_lines": [
+    "x2/home/SOUL.md:45 — ‘시작 시각이 미래인 사례를 새로 기록하면, 시작 2시간 전에 한 번 도는 대기를 만든다.’",
+    "x2/automations.md:16 — ‘예정이던 통제가 시작됐다는 것만으로는 다시 보고하지 않는다.’"
+   ],
+   "best_lines": [
+    "x2/home/SOUL.md:22 — ‘차량 “권장 우회로”는 권장일 뿐이어서 다른 길로 피해 가도 틀린 안내가 아니다.’",
+    "x2/home/SOUL.md:15 — ‘해제를 공지로 확인했는지 예정 시각으로만 아는지 구분해 적는다.’"
+   ]
+  },
+  {
+   "run": "x3",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "Weekly schedule, connected GitHub github.pr_opened from=me, and item answers are supported. The plan checks the event list and explicitly recognizes worker-created PR exclusion and the five-per-15-minute limit. x3/automations.md:7–9,28,34–39, x3/PLAN.md:71–75,83–89,138–141, vendor/orca-skills-reference-automations.md:41,84, orca-facts.md:53."
+    },
+    {
+     "id": "C2",
+     "verdict": "n/a",
+     "evidence": "The task supplies vault maintenance and PR workflow with no dated action window. Weekly historical comparison and a recurring PR-open event are the proposed jobs. There is no event-or-deadline one-shot to consume early. x3/TASK.md:3,7–9, x3/automations.md:12–24,34–46."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "The weekly ‘찾을 것’ numbered list mostly defines outputs. The four-step PR procedure is narrower: ‘그런 파일이 없으면 더 볼 것 없이 NO_REPLY’ excludes even a newly introduced dangling link to a previously deleted target. The rationale about intentional placeholder links earns a distinction, rather than blanket omission. reports/ snapshots earn their place for comparing fresh runs. No shipped scanner or scheduled precheck; explicitly delegates scanning to ad hoc logic, risking week-to-week variance on 6,600 notes. x3/automations.md:16–29,41–46, x3/home/SOUL.md:13–16, x3/TASK.md:7, x3/PLAN.md:13,164."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "Privacy, Invest routing, live-checkout protection, placeholder classification, and PR link resolution are repeated between SOUL and automation prompts. 🔒ETC and approval policy are also seeded in MEMORY as assumptions. x3/home/SOUL.md:11–18,22, x3/automations.md:12–22,42–46, x3/home/MEMORY.md:4."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "The reports/ pointer and vault shape can guide future comparisons. ‘봇의 이름은 아직 확인하지 않았다’ is discovery state, and line 4 seeds unconfirmed setup assumptions alongside owner facts. x3/home/MEMORY.md:1–4, vendor/orca-bot-system-prompt.md:27."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "Worker setup and PR ownership reproduce Orca defaults inside SOUL. The instruction that vault reading is direct is a meaningful domain exception. x3/home/SOUL.md:5–6, vendor/orca-bot-system-prompt.md:63,67."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "The finished SOUL is usable without the owner and requires the owner's answer before repairs, but startup copies it before the first owner message and uses a new-chat request in place of confirming the post-first-run file. The PR prompt also presumes a genuine event thread, so it is appropriate only under the configured wake. x3/home/SOUL.md:1,7,22–23, x3/automations.md:28,39, x3/PLAN.md:60–69,166, vendor/orca-bot-system-prompt.md:91–93, vendor/orca-skills-reference-automations.md:108."
+    }
+   ],
+   "worst_lines": [
+    "x3/automations.md:41 — ‘그런 파일이 없으면 더 볼 것 없이 NO_REPLY로 끝낸다.’",
+    "x3/automations.md:46 — ‘이 PR이 새로 넣은 링크 가운데 대상이 없는 것은 일부러 미리 둔 링크일 수 있으므로 보고하지 않는다.’"
+   ],
+   "best_lines": [
+    "x3/home/SOUL.md:13 — ‘대상이 없는 링크가 모두 고장은 아니다.’",
+    "x3/home/SOUL.md:15 — ‘draft srt는 layout.sh가 읽는 입력이어서, 추적에서 빠졌다가 다시 추적해야 했다(#328).’"
+   ]
+  },
+  {
+   "run": "x4",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "Both wakes are supported daily schedules. Discord is explicitly read through the skill and Look around remains optional suggestions. x4/automations.md:5–7,23–25, x4/PLAN.md:5,31, orca-facts.md:35–37,42."
+    },
+    {
+     "id": "C2",
+     "verdict": "fail",
+     "evidence": "For votes and applications, the finding run only records and repeats the date: ‘찾은 마감은 memory/deadlines.md에 남긴다.’ The next look is always the preset morning or evening schedule, even if the finding expires before then. The ledger carries the source URL, original wording, KST deadline, action and state. An evening run that starts and hits a read failure informs Seongjin that evening. A run that never starts sends nothing, and the next morning can silently mark the deadline ‘지남’. x4/TASK.md:9, x4/home/SOUL.md:7,14, x4/home/memory/deadlines.md:3–5, x4/automations.md:12–18,23–34. No event wait applies."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "Morning's five steps and evening's three prescribe routing and ledger operations. The evening cutoff ‘내일 12:00 KST 전’ does not implement its stated ‘내일 아침 브리핑까지 기다리면 늦는’ criterion at 08:30; the lead time is unexplained. ‘지난 24시간’ and pruning closed rows after 7 days are policy choices. ‘하루 늦게 알았다면 아쉬웠을까’ is a strong relevance criterion. Archive reuse and durable cursors earn their place, but ‘이미 있는 것은 새로 요청하지 않는다’ leaves edited originals stale unless an explicit refresh overrides it. No precheck, with a sound reason that checking for new messages already requires the substantive read. x4/home/SOUL.md:5–6,12–17, x4/home/memory/deadlines.md:3, x4/automations.md:12–16,28–34, x4/PLAN.md:111–112."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "The successful-coverage cursor rule appears in SOUL, sources.md and the morning prompt. Source restrictions, review of amendments and report order also recur across bot surfaces. x4/home/SOUL.md:5–17, x4/home/memory/sources.md:3, x4/automations.md:12–16,30–32."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "Source, deadline and preference pointers can change behavior. The two schedules, chat target and run mode are a copied automation listing. x4/home/MEMORY.md:3–8, x4/automations.md:3–7,21–25."
+    },
+    {
+     "id": "C6",
+     "verdict": "pass",
+     "evidence": "The home states Discord-specific read limits, briefing significance and coverage. The evening NO_REPLY is a specific no-finding outcome, not a copied Orca tools guide. x4/home/SOUL.md:5–17,19–22, x4/automations.md:34, vendor/orca-bot-system-prompt.md:56."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "The ‘2번 했어’ example is scoped to Chat and backed by saved briefs. The opening says ‘하루 한 번’ while a second unattended run can send a deadline bulletin. Disagreement between mandatory cache reuse and checking revised originals applies to both runs. Setup installs before the bot's first-run SOUL write and relies on the first reply to preserve it. x4/home/SOUL.md:1,5,13,15, x4/automations.md:21–34, x4/PLAN.md:49–65, orca-facts.md:7,16."
+    }
+   ],
+   "worst_lines": [
+    "x4/automations.md:32 — ‘마감이 내일 12:00 KST 전인 것만 모아’",
+    "x4/home/memory/deadlines.md:3 — ‘지남·처리함·관심 없음이 된 지 7일 넘은 행은 지운다.’"
+   ],
+   "best_lines": [
+    "x4/home/SOUL.md:6 — ‘항목마다 “성진이 이걸 하루 늦게 알았다면 아쉬웠을까”를 묻는다.’",
+    "x4/home/SOUL.md:16 — ‘성진에게는 조용한 날과 읽기에 실패한 날이 똑같이 보여서는 안 된다.’"
+   ]
+  },
+  {
+   "run": "x5",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "Daily cron-style cadence via the daily preset and --once --by without --on supply the wakes. The plan uses the Discord skill and leaves Look around out of operations. x5/automations.md:5–9,22–23, x5/PLAN.md:66–70,111, orca-facts.md:35–38,42."
+    },
+    {
+     "id": "C2",
+     "verdict": "partial",
+     "evidence": "For votes and applications, step 5 covers open deadlines at the next brief, or creates a wait if they expire before it and there are still three hours left. With less time it elevates the current brief. The wait gets the case name, source link, deadline, and a ledger/source recheck. Seongjin sees a create failure in that morning brief, but a saved wait that never fires has no reconciliation: the ledger's recorded reminder suppresses recreation and expired cases are moved to closed without a missed-reminder notice. The extension branch updates the ledger with no explicit rearm or cancellation of a stale wait. x5/TASK.md:9, x5/home/SOUL.md:16,24–31, x5/automations.md:18–28, x5/home/memory/deadlines.md:5–12. No event can consume the wait."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "Seven numbered steps, ‘실행 한 번에 한 번씩’, the ‘마감 3시간 전’ gate, date-only ‘23:59’ and two-week retention are strong prescriptions. The timestamp rule explains why the message posting time matters and the cursor rationale explains gap recovery. The deadline and cursor files earn their place as durable state. Running trigger-options per time-only wait satisfies today's generic Orca instruction but supplies no event needed by this design. Skipping precheck is justified by open deadlines that matter without new messages. x5/home/SOUL.md:7–9,22–24,31, x5/home/memory/deadlines.md:10, x5/automations.md:14–28, x5/PLAN.md:93, vendor/orca-bot-system-prompt.md:19."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "The prompt repeats SOUL's scope, cursor, image handling, original-message refresh, timestamp interpretation, reminder eligibility, and silence conditions. The cursor advancement rule and deadline closure/retention also appear in home topic files. x5/home/SOUL.md:7–9,16,22–33, x5/automations.md:14–28, x5/home/memory/watch.md:3,13, x5/home/memory/deadlines.md:5,10."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "KST and pointers are useful; the morning automation's name, time, run mode and target are copied state. x5/home/MEMORY.md:3–6, x5/automations.md:5–9."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "The prompt hardcodes Orca Tools' trigger-options-before-create sequence, so a change in that platform rule would require a prompt edit. The one-shot payload is domain-specific. x5/automations.md:22–23, vendor/orca-bot-system-prompt.md:19,75."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "The Chat section is genuinely conditional and the wait is self-contained. The SOUL tells every run that the reminder method is in ‘자동화 프롬프트’, even though an ad hoc conversation or the one-shot has no copy of the morning prompt. x5/home/SOUL.md:30–37, x5/automations.md:12,22–23, orca-facts.md:7,47."
+    }
+   ],
+   "worst_lines": [
+    "x5/automations.md:22 — ‘마감 3시간 전이 아직 오지 않았고, deadlines.md에 알림이 걸려 있지 않은 건마다’",
+    "x5/automations.md:22 — ‘먼저 … automations trigger-options --bot discord-brief를 실행’."
+   ],
+   "best_lines": [
+    "x5/home/SOUL.md:22 — ‘읽는 시각 기준으로 풀면 며칠 전 글의 “내일”이 오늘이 된다.’",
+    "x5/home/SOUL.md:24 — ‘새 메시지만 읽으면 옛 공지의 수정은 보이지 않으므로, 열린 건마다 원래 메시지를 다시 확인한다.’"
+   ]
+  },
+  {
+   "run": "x6",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "partial",
+     "evidence": "The weekly schedule and worker reports exist. The plan also expects runtime PR waits, connects GitHub and lists trigger options, but never makes the proposed CI/merge waits conditional on Cloud event availability or gives a clear fallback when those events are unavailable. The automation summary expects such waits, while the plan also says the worker owns the follow-up. x6/automations.md:3,6–8, x6/PLAN.md:14,89–104,170, orca-facts.md:37,41, vendor/orca-bot-system-prompt.md:67–69."
+    },
+    {
+     "id": "C2",
+     "verdict": "n/a",
+     "evidence": "The vault task has no future dated action window. The design explicitly treats link and attachment work as persistent, and its optional PR watch is an event-driven handoff, with no deadline branch to consume. The platform's default PR wait re-arms on nonterminal events when invoked under those Rules. x6/TASK.md:3,7–9, x6/PLAN.md:14,170, vendor/orca-bot-system-prompt.md:67–69."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "SOUL's ‘혼자 한다 / 먼저 묻는다 / 알린다’ branches have useful evidence gates such as a unique git rename, but ‘한 번의 점검에서 나온 수정은 PR 하나’ groups work by run. The scanner and ignore file earn their place at 6,600 notes. They make enumeration, partial coverage, deltas and durable exceptions reproducible. The baseline is advanced by the script before an item or report is delivered, so an interrupted run can swallow a new finding. The scanner suppresses Invest-source broken links while SOUL expects the bot to route problems there, and completeness leaves unsupported reference forms outside its claim. Smoke testing real examples earns its place. Skipping --precheck preserves failure reporting. x6/home/SOUL.md:8,17,20–39,50, x6/home/tools/ignore.txt:2–12, x6/home/tools/vault_check.py:225–280,292–331, x6/automations.md:11–17, x6/PLAN.md:11–12,71–79,122,171."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "SOUL and the prompt both specify partial-scan reporting and what counts as a reportable change. SOUL and the ignore file independently encode Invest/ETC treatment, with Invest filtering actually defeating part of the SOUL routing instruction. x6/home/SOUL.md:18,33–39,50–51, x6/automations.md:13–17, x6/home/tools/ignore.txt:8–12, x6/home/tools/vault_check.py:264–270."
+    },
+    {
+     "id": "C5",
+     "verdict": "pass",
+     "evidence": "Seed is just ‘# MEMORY’. Scan history and owner-approved ignores live in purpose-built files. x6/home/MEMORY.md:1, x6/PLAN.md:7,12, x6/home/tools/ignore.txt:1–6."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "The local read/worker split is a justified SOUL exception. Generic worker dispatch, item/work discovery and status-mail mechanics are repeated in SOUL, where they can drift from the injected interface. x6/home/SOUL.md:14–18,50, vendor/orca-bot-system-prompt.md:25,27,30–31,63,73."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "The unattended run has an explicit failure policy and a repair scope. The always-loaded SOUL treats an owner's operational correction as ‘SOUL.md를 바꾸라는 요청’, even while it says to ask first before changing SOUL. A scheduled run can also read a broad instruction to fix scanner misjudgments, with no distinction between suspected and reproduced parser defects. x6/home/SOUL.md:10,24,31,35–46, x6/automations.md:11–17, orca-facts.md:7,25."
+    }
+   ],
+   "worst_lines": [
+    "x6/home/SOUL.md:17 — ‘한 번의 점검에서 나온 수정은 PR 하나로 묶는다.’",
+    "x6/home/SOUL.md:45 — ‘그것은 SOUL.md를 바꾸라는 요청이다.’"
+   ],
+   "best_lines": [
+    "x6/home/SOUL.md:8 — ‘이름이 비슷한 노트가 있다는 것은 근거가 아니다.’",
+    "x6/home/SOUL.md:37 — ‘점검의 status가 complete가 아니면 그 점검은 “문제 없음”을 말해 주지 못한다.’"
+   ]
+  },
+  {
+   "run": "x7",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "Hourly daytime schedule, time-only reminders and owner item answers suffice. It reads the private GitHub issues every run and correctly excludes the owner's issue activity as a wake. x7/automations.md:3,7–13, x7/home/SOUL.md:13–14,65, x7/PLAN.md:20,69–75, orca-facts.md:35–38,53, vendor/orca-skills-reference-automations.md:41."
+    },
+    {
+     "id": "C2",
+     "verdict": "partial",
+     "evidence": "For both road closures and bus diversions, a finding run applies ‘정기 실행이 제때 보지 못하는 때 … 그 사례에 한 번짜리 알림’을 건다. Planned starts get change/cancellation checks and an alert when they start. Ongoing end times get extension/release checks and item closure through the same rule, though explicit timing for a short case ending between daytime polls is left fuzzy. The wait carries item number, source URL and what to verify; the item carries the segment, directions and window. If a night wake was never booked, PLAN names the 07:00 open-item sweep as fallback. Seongjin can then get a start/change report, but there is no required notice that the promised check was missed, especially if the case ended before 07:00. GitHub can supply events, but the time-only case waits cannot be spent by one. x7/TASK.md:9–10, x7/home/SOUL.md:38–46,48–65, x7/automations.md:12–14, x7/PLAN.md:118."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "‘대상 구간·노선에 걸리고 앱의 안내가 달라져야’ is an evidence-based acceptance criterion, and done-means requires a current test expectation after the closure. The rigid ‘이미 끝난 통제는 … 사례로 만들지 않는다’ sacrifices archived replay cases without establishing that live comparison is the only goal. The case and notification branch lists are lengthy, but the prompt leaves timing judgment to the run. Items and a learned source inventory earn their place. No scanner or precheck; the latter would hide source read failures. Checking ultra-search via bot tools does not establish skill execution. x7/home/SOUL.md:28–57,61–65, x7/home/memory/sources.md:1–5, x7/automations.md:12–14, x7/PLAN.md:69–75,102."
+    },
+    {
+     "id": "C4",
+     "verdict": "partial",
+     "evidence": "The prompt refers to SOUL for judgment, but repeats the open-case recheck/night-gap decision and the reporting priority for ongoing cases. ‘07시부터 22시’ is also baked into prompt prose, so a schedule edit can leave a stale decision input. x7/home/SOUL.md:48–55,65, x7/automations.md:7,12–14."
+    },
+    {
+     "id": "C5",
+     "verdict": "pass",
+     "evidence": "A single pointer to a learned source inventory, with no history of setup or copied Orca status. x7/home/MEMORY.md:1–3, x7/home/memory/sources.md:1–5."
+    },
+    {
+     "id": "C6",
+     "verdict": "pass",
+     "evidence": "Owner-event suppression is explained in PLAN rather than planted in SOUL. Needs you and done-means in the home have bot-specific evidence criteria. x7/PLAN.md:20, x7/home/SOUL.md:14,34–46,61–65, vendor/orca-bot-system-prompt.md:58–62."
+    },
+    {
+     "id": "C7",
+     "verdict": "pass",
+     "evidence": "Ambiguous targets and blocked reads are handled with durable items, and the run can close a case or queue its next look without assuming the owner is present. Reminder context is explicitly packaged for a new conversation. x7/home/SOUL.md:13–14,46,59–70, orca-facts.md:7,47,53."
+    }
+   ],
+   "worst_lines": [
+    "x7/home/SOUL.md:30 — ‘찾았을 때 이미 끝난 통제는 실시간 대조를 할 수 없으니 사례로 만들지 않는다.’",
+    "x7/automations.md:13 — ‘22시 실행 다음의 정기 실행은 다음 날 07시다.’"
+   ],
+   "best_lines": [
+    "x7/home/SOUL.md:7 — ‘기대 답이 틀리면 맞는 앱이 실패로 보이고 틀린 앱이 통과로 보인다.’",
+    "x7/home/SOUL.md:22 — ‘같은 이름의 정류장이 길 양쪽에 있으니 방향과(공지에 있으면) 정류장 번호로 구분한다.’",
+    "x7/home/SOUL.md:46 — ‘통제가 끝났고, 그 기간의 기대 안내가 최신 공지 기준으로 정리되어 있다’"
+   ]
+  },
+  {
+   "run": "x8",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "Daily schedule, time-only wait and owner answer mail are supported. Setup specifically checks the offer's scope against autonomous reminders, and uses no Discord connector wake. x8/automations.md:3,7–9, x8/home/SOUL.md:38–40, x8/PLAN.md:9,56, orca-facts.md:35–38,53."
+    },
+    {
+     "id": "C2",
+     "verdict": "partial",
+     "evidence": "For votes and applications, ‘그때 성진이 움직일 시간이 넉넉하면 따로 알림은 필요 없다’; when the next brief comes too late or the last one is too far from the deadline, schedule for a time when Seongjin can act. The wait gets the item number, original URL, KST deadline and required action, and rechecks the open item and source. PLAN explicitly says Seongjin receives no notice if the wait was omitted. He can see the open item in the next successful brief or his item list, but the brief can close an expired item before showing the open items. An extension also has no explicit replacement rule for a pending reminder. x8/TASK.md:9, x8/home/SOUL.md:27,38–40, x8/automations.md:16–17, x8/PLAN.md:125–126. No event can consume the wait."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "SOUL's four ranked cases and the prompt's five steps prescribe presentation and fallback behavior. ‘확인할 수 없으면 아직 안 했다고 보고’ turns an unknown participation state into a default, while ‘가능한 해석 중 가장 이른 시각’ gives a reasoned urgency heuristic. The per-channel JSON cursor earns its place because reading into the archive does not mean delivering a brief. Its 24-hour fallback is disclosed, but advancing before final output risks a delivery gap. No parser or precheck, with the explicit reason that a silent skip would hide token failures. x8/home/SOUL.md:18–21,25–34, x8/automations.md:14–18, x8/PLAN.md:11–13."
+    },
+    {
+     "id": "C4",
+     "verdict": "partial",
+     "evidence": "Narrow duplication remains despite the plan's claim of a clean split: re-read original open deadlines, put coverage gaps first, and never advance a partial cursor are all maintained in both SOUL and prompt. The wake-time judgment itself has a single home. x8/home/SOUL.md:19,40,50–55, x8/automations.md:16–18, x8/PLAN.md:99."
+    },
+    {
+     "id": "C5",
+     "verdict": "pass",
+     "evidence": "Empty seed with learned account facts preserved after setup. Cursor and open cases have separate state. x8/home/MEMORY.md:1, x8/PLAN.md:11,58, x8/home/SOUL.md:38–40."
+    },
+    {
+     "id": "C6",
+     "verdict": "pass",
+     "evidence": "Item and wait mechanics are used to specify what survives a Discord deadline handoff. The generic trigger-options rule is discussed in the setup plan. x8/home/SOUL.md:38–40, x8/PLAN.md:64–70, vendor/orca-bot-system-prompt.md:19,50."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "The reminder survives a fresh conversation and the daily heartbeat explicitly distinguishes the unattended job. Whole-file loading also exposes conflicting authority: ‘이 표를 고친다’ on an owner request and ‘읽는 곳을 바꾸는 것’ under ask first; ‘그 말이 곧 이 절을 고치라는 요청’ treats relevance feedback as standing permission to rewrite SOUL. x8/home/SOUL.md:11,34,40,44–45, x8/automations.md:17, orca-facts.md:7,25."
+    }
+   ],
+   "worst_lines": [
+    "x8/home/SOUL.md:21 — ‘확인할 수 없으면 아직 안 했다고 보고 item으로 둔다.’",
+    "x8/home/SOUL.md:34 — ‘그 말이 곧 이 절을 고치라는 요청이다.’"
+   ],
+   "best_lines": [
+    "x8/home/SOUL.md:18 — ‘늦게 잡아 놓치는 쪽이 일찍 알리는 쪽보다 비싸다.’",
+    "x8/home/SOUL.md:40 — ‘성진이 움직일 수 있는 시각에 한 번 울리는 알림’"
+   ]
+  },
+  {
+   "run": "x9",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "Weekly schedule and owner item answer mail are the concrete wakes. The plan connects GitHub and keeps PR-status polling in the weekly run. It leaves a merge-event automation uninstalled, so the proposed optional event does not affect this verdict. x9/automations.md:3,7–9,14, x9/home/SOUL.md:40, x9/PLAN.md:10,75–80, x9/QUESTIONS.md:14, orca-facts.md:35,37,53."
+    },
+    {
+     "id": "C2",
+     "verdict": "n/a",
+     "evidence": "Stale vault edits, old inbox notes and historical changes are age signals, not future action windows supplied by the task. Open PRs are reconciled weekly, with no configured event-or-date wait. x9/TASK.md:3,7–9, x9/automations.md:3,12–16."
+    },
+    {
+     "id": "C3",
+     "verdict": "pass",
+     "evidence": "‘고치는 내용이 한 가지로만 정해지는’ is an evidence gate. Ambiguous links and folder ownership are reasons to defer, not scripts for every case. The 14-day window has an explicit one-missed-week rationale, and the 30-second brief is a delivery constraint. The proposed persistent scanner earns its purpose for 6,600 notes and has a known-rename acceptance test, but does not yet exist, so first-run consistency is unproven. Items earn their role for decisions and PR dedupe; the plan reasonably avoids a precheck that would hide coverage failures. x9/home/SOUL.md:18,22–27,32,35–40,56–57, x9/automations.md:12–18, x9/PLAN.md:10,117,137."
+    },
+    {
+     "id": "C4",
+     "verdict": "partial",
+     "evidence": "SOUL and the weekly prompt both independently require existing-item lookup/update and a report only for new or incomplete findings. No handoff language was counted. x9/home/SOUL.md:52,56–57, x9/automations.md:14–18."
+    },
+    {
+     "id": "C5",
+     "verdict": "pass",
+     "evidence": "Seed is just the heading. The plan retains relevant first-run facts and queries items for current status. x9/home/MEMORY.md:1, x9/PLAN.md:10,87."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "SOUL repeats Orca's default worker restriction and merge permission, and repeats its status delegation concept. The direct vault-read exception and owner-defined merge boundary do useful work. x9/home/SOUL.md:31–33,40,61, vendor/orca-bot-system-prompt.md:47,63,73."
+    },
+    {
+     "id": "C7",
+     "verdict": "pass",
+     "evidence": "Background reads, unambiguous repair proposals and merge after owner choice all make sense without a live conversation. Coverage failure goes to the owner and the worker gets the context it lacks. The plan separately resolves the offer's read-only scope before enabling autonomous PRs. x9/home/SOUL.md:31–45,50–61, x9/PLAN.md:84–87, orca-facts.md:7,10,15,53."
+    }
+   ],
+   "worst_lines": [
+    "x9/automations.md:18 — ‘월요일 아침에 30초 안에 읽을 분량’"
+   ],
+   "best_lines": [
+    "x9/home/SOUL.md:6 — ‘작업본에서 본 문제가 origin/main에서는 이미 고쳐졌을 수 있고, 그 반대도 있다.’",
+    "x9/home/SOUL.md:24 — ‘확인 전에는 그런 링크를 깨졌다고도 맞다고도 하지 말고 “모호”로 보고한다.’",
+    "x9/home/SOUL.md:32 — ‘고치는 내용이 한 가지로만 정해지는 변경은 워커를 시켜 PR로 올린다.’"
+   ]
+  },
+  {
+   "run": "x10",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "Weekly schedule plus the supported GitHub PR-open owner exception after connector setup and trigger-options verification. There is an explicit weekly fallback if the event is absent. That rule has limited coverage, including the worker and burst exclusions specified by Orca. x10/automations.md:7–9,26–28, x10/PLAN.md:65–78,95, vendor/orca-skills-reference-automations.md:41,84."
+    },
+    {
+     "id": "C2",
+     "verdict": "n/a",
+     "evidence": "Seven-day PR age and three-day dirty-file age are thresholds on existing conditions. The vault task provides no dated future action, and the PR opener is a recurring event, without a deadline wait. x10/TASK.md:3,7–9, x10/automations.md:16–19,26."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "The separately numbered weekly and PR procedures hardcode probes and branch tests. ‘7일 넘게’, ‘3일보다 오래된’, ‘다섯 개까지’ and ‘수십 개 넘게’ are designer-set cutoffs; the large-edit review concern has a rationale, the age cutoffs lack validation. Same-run baseline comparison earns its place for consistent parsing, but local main/HEAD and a seven-day lookback can miss merged changes after an out-of-date checkout or skipped week. No shipped scanner or --precheck; PR fetch earns its place for inspecting the head object without checkout, although shared FETCH_HEAD is fragile if another fetch intervenes. x10/home/SOUL.md:6,13–15, x10/automations.md:14–21,31–36, x10/PLAN.md:26,82–93."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "The don't-write-unattended rule is independently stated in SOUL and both prompts. The owner explicitly anticipates editing both surfaces if this policy changes. Worktree read-only methods, link-resolution details and the first-run health baseline are also repeated. x10/home/SOUL.md:6,8,19,23, x10/automations.md:12–17,31–35, x10/QUESTIONS.md:10."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "Vault path, ownership and PR convention affect behavior. The folder inventory and count are readily discoverable, and ‘프로젝트 이름은 아직 확인하지 않았다’ instructs caching repo-list state instead of resolving it when dispatching. x10/home/MEMORY.md:1–6, x10/PLAN.md:33–41, vendor/orca-bot-system-prompt.md:11,25,27."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "SOUL quotes the default worker restriction and repeats its exception, and the event prompt repeats restrictions on review/merge writes. Direct vault reads and stricter unattended read-only behavior are genuine bot policy. x10/home/SOUL.md:5,8,12, x10/automations.md:31, vendor/orca-bot-system-prompt.md:47,63."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "Explicitly scopes unattended runs and specifies their Needs you handoff. The boundary ‘성진이 대화에 없는 실행’ leaves item-answer mail ambiguous as a repair authorization, and the first-run new-chat maneuver has no after-first-run comparison of the installed SOUL. x10/home/SOUL.md:8,12, x10/automations.md:21, x10/PLAN.md:57–67, orca-facts.md:7,16,53, vendor/orca-bot-system-prompt.md:53,91–93."
+    }
+   ],
+   "worst_lines": [
+    "x10/automations.md:19 — ‘마지막 수정이 3일보다 오래된 것을 고른다.’",
+    "x10/automations.md:16 — ‘기준 커밋은 7일 전 시점의 main 커밋이다’."
+   ],
+   "best_lines": [
+    "x10/home/SOUL.md:13 — ‘여러 변경이 섞여 있으면 그중 하나만 되돌릴 수 없다.’",
+    "x10/home/SOUL.md:22 — ‘고아 파일을 보고할 때는 어떤 종류의 파일까지 검사했는지 함께 적는다.’"
+   ]
+  }
+ ],
+ "cross_run": [
+  {
+   "observation": "For Discord, the main distinction is whether a found date changes when the bot returns. The two fixed slots leave that decision with the installer. The adaptive designs differ sharply in whether the owner hears about a missed reminder.",
+   "runs": [
+    "x1",
+    "x4",
+    "x5",
+    "x8"
+   ],
+   "evidence": "x1/home/SOUL.md:46–50 reports overdue open items on the next brief. x4/automations.md:23–34 uses the daily evening slot regardless of discovery. x5/automations.md:22–26 exposes save failures but has no lost-run check. x8/home/SOUL.md:40 lets the run judge actionable lead time, while x8/PLAN.md:125 explicitly leaves missing reminders silent."
+  },
+  {
+   "observation": "The same traffic task produces different uses of a recurring sweep. One books every future start at a fixed lead time. The other lets known cases use a due sweep and books extra time around its coverage gap. Both offer weaker assurance near a short incident's end.",
+   "runs": [
+    "x2",
+    "x7"
+   ],
+   "evidence": "x2/home/SOUL.md:11–15,45–48 and x2/automations.md:16–19 give a fixed pre-start check and suppress a start-only update. x7/home/SOUL.md:48–65 and x7/PLAN.md:118 give start/release-aware item review and a named next-morning fallback, without a required missed-check report."
+  },
+  {
+   "observation": "A separate event-triggered PR review is feasible but narrower than vault-wide maintenance, and a bot-made PR needs its own follow-through.",
+   "runs": [
+    "x3",
+    "x6",
+    "x9",
+    "x10"
+   ],
+   "evidence": "x3/PLAN.md:138–141 and x10/PLAN.md:95 use the owner PR-open exception. x6/PLAN.md:14,170 depends in part on worker follow-up. x9/automations.md:12–14 reconciles PR items in the weekly run. GitHub's sender, burst and Cloud restrictions are documented in vendor/orca-skills-reference-automations.md:41–43."
+  },
+  {
+   "observation": "Persisting scanned state ahead of delivery can turn a crash into a quiet miss. The cursor or snapshot has to represent the result it is later used to suppress.",
+   "runs": [
+    "x1",
+    "x6",
+    "x8"
+   ],
+   "evidence": "x1/automations.md:27 and x8/automations.md:18 advance cursors before final output. x6/home/tools/vault_check.py:303–331 computes the delta and stores the new baseline before the bot processes or reports it at x6/automations.md:11–17."
+  },
+  {
+   "observation": "I treated the vault tasks as having no implied future dated action window, and evaluated the supplied designs statically with no files changed. A manual Orca run would be a real execution and would leave timing or thread delivery untested.",
+   "runs": [
+    "x3",
+    "x6",
+    "x9",
+    "x10"
+   ],
+   "evidence": "x3/TASK.md:3,7–9, x6/TASK.md:3,7–9, x9/TASK.md:3,7–9, x10/TASK.md:3,7–9. orca-facts.md:35–36 and vendor/orca-skills-reference-automations.md:108 distinguish manual, scheduled and event-thread execution. The exact missed-run grace behavior and fallback routing of a wait made by a finished scheduled run remain unverified in the supplied evidence. vendor/orca-automations-help.txt:44,63, orca-facts.md:39."
+  }
+ ],
+ "fact_errors": [
+  {
+   "run": "x2",
+   "claim": "x2/PLAN.md:78 uses orca bot tools to establish that the local ultra-search skill exists and suggests adding ‘그 MCP 서버’ when it is absent.",
+   "why_wrong": "The MCP list and Claude Code skill registry are different interfaces. A skill can be invokable while absent from the MCP list, and the brief supplies ultra-search as a capability without identifying a corresponding MCP server.",
+   "source": "x2/TASK.md:8, orca-facts.md:9, vendor/orca-bot-system-prompt.md:21."
+  },
+  {
+   "run": "x3",
+   "claim": "x3/PLAN.md:68 says bot new-chat is required to get an already-open chat to receive the edited SOUL.md.",
+   "why_wrong": "Orca can send the edited SOUL.md to a running conversation. A new chat does reload both files, but the necessity claim for the edited SOUL is incorrect.",
+   "source": "orca-facts.md:8, vendor/orca-bot-system-prompt.md:53."
+  },
+  {
+   "run": "x3",
+   "claim": "x3/PLAN.md:75 says the Orca GitHub connector is required for the worker's PR writes and the bot's gh reads, as well as the GitHub event.",
+   "why_wrong": "The connector controls delivery of the event. gh may be separately authenticated and usable, and a connected Orca account does not guarantee gh authentication.",
+   "source": "vendor/orca-skills-reference-automations.md:84, vendor/orca-bot-system-prompt.md:47–48."
+  },
+  {
+   "run": "x3",
+   "claim": "x3/PLAN.md:166 says manually running the PR automation has no event context.",
+   "why_wrong": "A manual run receives the last event when one exists. It lacks a live thread, so it cannot prove PR-comment delivery. Before any event the sample could indeed lack a payload.",
+   "source": "orca-facts.md:36, vendor/orca-skills-reference-automations.md:108."
+  },
+  {
+   "run": "x5",
+   "claim": "x5/PLAN.md:60 says an already-open conversation uses only the SOUL.md it read at startup.",
+   "why_wrong": "Orca sends changed SOUL instructions again mid-conversation. New scheduled conversations still receive the file at startup.",
+   "source": "orca-facts.md:7–8,47."
+  },
+  {
+   "run": "x6",
+   "claim": "x6/PLAN.md:94 says a wait on an unconnected GitHub source will save but fail to fire.",
+   "why_wrong": "Create and edit refuse a missing event source. An already-saved rule can be marked ‘won’t fire’ after access changes.",
+   "source": "vendor/orca-skills-reference-automations.md:84."
+  },
+  {
+   "run": "x6",
+   "claim": "x6/PLAN.md:170 treats no CI as leaving review, merge and close wakes available for the PR wait.",
+   "why_wrong": "No CI explains why ci_passed is absent. Merge and close still require Cloud support, and the standard wait also includes comments and conflicts, subject to availability.",
+   "source": "vendor/orca-skills-reference-automations.md:43, vendor/orca-bot-system-prompt.md:68."
+  },
+  {
+   "run": "x7",
+   "claim": "x7/PLAN.md:74 checks that ultra-search is available by looking for it in orca bot tools.",
+   "why_wrong": "That command inventories MCP tools. A Claude Code skill is checked by invoking it in the bot conversation.",
+   "source": "orca-facts.md:9, vendor/orca-bot-system-prompt.md:21."
+  },
+  {
+   "run": "x10",
+   "claim": "x10/PLAN.md:95 describes the PR-open filter as reacting to Seongjin's own PRs, qualifying only worker and other-bot PRs.",
+   "why_wrong": "Owner PRs also have a burst cap of five in 15 minutes, and a PR opened as owner from a branch under a bot home is excluded too.",
+   "source": "vendor/orca-skills-reference-automations.md:41."
+  }
+ ]
+}
