@@ -5,10 +5,11 @@ bot-maker(`.claude/skills/bot-maker/SKILL.md`)가 봇 설계를 낫게 하는지
 ## 무엇이 어디에 있나
 
 - `run.sh`: 칸을 돌린다. 사용법, 조건, 종료 코드는 파일 머리의 주석에 있다.
-- `tasks/`: 과제 문장. `common.md`는 모든 과제 뒤에 붙는 꼬리다. `discord-deadline.md`는 `discord.md`에 마감 공지 사실 한 줄을 보탠 것이다.
+- `tasks/`: 과제 문장. `common.md`는 모든 과제 뒤에 붙는 꼬리다. `held-out*.md`는 회차마다 새로 받은 숨긴 과제로, 이미 본 것이라 다음 회차에는 다시 쓰지 않는다(새 과제를 받을 때 겹치지 않게 하려고 남겨 둔다).
+- `evolve.py`, `blind_evolve.py`, `evolve/`: 교정받은 봇 장면. 이미 있는 집에 소유자의 교정(`evolve/corrections-*.md`)을 차례로 넣는다. `evolve/how-i-change.md`는 1회차에서 SOUL.md에 붙여 시험한 문단이고, 본문에는 처방하지 않기로 했다.
 - `frame/skill-maker.md`: K 조건의 본문. `~/.claude/skills/skill-maker/SKILL.md`에서 frontmatter를 뺀 것이다.
 - `vendor/`: 칸마다 `inputs/orca/`로 들어가는 Orca 문서(명령 help, Orca 가이드, 봇 대화 앞에 붙는 글).
-- `vendor-r1/`, `facts/orca-bot-structure.md`, `audit/r1-gpt*.json`: 1회차(r1)의 입력과 채점 기록. r1의 `vendor-r1/orca-bot-system-prompt.md`는 번들의 틀에서 뽑은 것이다.
+- `audit/r1-gpt.json`: 1회차(r1)의 채점 기록. r1의 입력(번들의 틀에서 뽑은 Orca 문서, F·S 조건의 사실 문서)은 더는 쓰지 않아 뺐다.
 - `facts/orca-facts.md`: 채점자와 검토자에게 주는 확인된 Orca 사실. 출처는 줄마다 달려 있다.
 - `blind.py`: 한 label(쉼표로 여럿)의 칸을 레포 밖 폴더에 별칭(`x1`…)으로 복사한다. 조건을 드러내는 낱말(`audit/mask-terms.txt`)은 복사본에서만 가린다. 별칭 대응표는 `runs/<label>.blindmap.tsv`에 남는다.
 - `audit/prompt.md`, `audit/schema.json`: 채점 프롬프트와 답의 JSON 스키마. 채점자는 `blind.py`가 만든 폴더를 작업 폴더로 삼고, 그 안의 `GRADING.md`가 이 프롬프트다.

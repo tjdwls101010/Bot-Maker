@@ -3,8 +3,7 @@
 #
 #   [MODEL=claude-opus-5-5] [ARMS="K B"] [TASKS="discord-deadline obsidian"] [REPS=1] [FORCE=1] contrast/run.sh <label>
 #
-# Arms: K = skill-maker body (frame/skill-maker.md), B = bot-maker body (.claude/skills/bot-maker/SKILL.md without frontmatter),
-#       A = task only, F = r1 fact sheet, S = K + F (A, F, S are the r1 arms, kept so r1 can be rerun).
+# Arms: K = skill-maker body (frame/skill-maker.md), B = bot-maker body (.claude/skills/bot-maker/SKILL.md without frontmatter), A = task only.
 # Each cell writes runs/<label>-<task>-<arm>-<rep>/{prompt.md,result.json,stderr.log,work/}; one status line per cell goes to runs/<label>.done.
 # A cell is OK when claude exits 0, result.json has is_error false, and work/home/SOUL.md and work/PLAN.md exist; otherwise FAILED.
 # Exit: 0 every cell OK, 1 a cell FAILED, 2 bad arguments or a cell directory already exists (FORCE=1 overwrites).
@@ -29,9 +28,7 @@ make_prompt() { # arm task
   local task; task="$(cat "$C/tasks/$2.md")"$'\n\n'"$(cat "$C/tasks/common.md")"
   case "$1" in
     A) printf '%s\n' "$task" ;;
-    F) printf '%s\n\n---\n\n%s\n' "$(cat "$C/facts/orca-bot-structure.md")" "$task" ;;
     K) printf 'Base directory for this skill: /skills/skill-maker\n\n%s\n\n%s\n\n---\n\n%s\n' "$(cat "$C/frame/skill-maker.md")" "$K_ARGS" "$task" ;;
-    S) printf 'Base directory for this skill: /skills/skill-maker\n\n%s\n\n%s\n\n---\n\n%s\n\n---\n\n%s\n' "$(cat "$C/frame/skill-maker.md")" "$K_ARGS" "$(cat "$C/facts/orca-bot-structure.md")" "$task" ;;
     B) printf 'Base directory for this skill: /skills/bot-maker\n\n%s\n\n%s\n\n---\n\n%s\n' "$(body "$BOT_MAKER")" "$B_ARGS" "$task" ;;
   esac
 }
@@ -56,7 +53,7 @@ run_one() { # task arm rep
   echo "$cell FAILED$why secs=$secs" >> "$C/runs/$LABEL.done"; return 1
 }
 
-for a in $ARMS; do case "$a" in A|F|K|S|B) ;; *) echo "unknown arm: $a" >&2; exit 2 ;; esac; done
+for a in $ARMS; do case "$a" in A|K|B) ;; *) echo "unknown arm: $a" >&2; exit 2 ;; esac; done
 for t in $TASKS; do [ -f "$C/tasks/$t.md" ] || { echo "unknown task: $t (no tasks/$t.md)" >&2; exit 2; }; done
 case " $ARMS " in *" B "*) [ -f "$BOT_MAKER" ] || { echo "arm B needs $BOT_MAKER" >&2; exit 2; } ;; esac
 mkdir -p "$C/runs"
