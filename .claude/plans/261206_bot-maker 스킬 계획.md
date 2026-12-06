@@ -505,9 +505,34 @@ frontmatter:
 
 r4를 계획의 통과 기준과 대조하면:
 
-- 통과: C1, C3, C5, C7이 세 과제 모두 B ≤ K. C4가 Obsidian과 숨긴 과제에서 B < K. 사실 오류가 Discord·Obsidian에서 B ≤ K. 도메인 지식은 세 과제 모두 B가 앞선다.
+- 통과: C1, C3, C5, C7이 세 과제 모두 B ≤ K. C4가 Obsidian과 숨긴 과제에서 B < K. 사실 오류가 Discord·Obsidian에서 B ≤ K. 도메인 지식 순위는 세 과제 모두 B가 위다(숨긴 과제는 근소).
 - 미달: C2 "B의 모든 run이 pass"는 세 과제 모두 못 채웠다(B는 partial, K는 partial 또는 fail). 채점자가 partial로 본 이유는 매번 같다: 봇이 건 wait가 만들어지지 않았거나 돌지 않았을 때 그것을 제때 알 사람이 없다. Discord의 C4는 동점(4/4)이다. 숨긴 과제에서 C6(0/1)과 사실 오류(2/3)가 B 쪽이 나쁘다.
-- 회차마다 같은 종류의 설계가 다르게 채점된 곳이 있다(Discord B의 C2: r2·r3 pass, r4 partial). 칸이 조건당 1~2개라 한 칸 차이는 채점 잡음과 구별되지 않는다. 여러 회차에서 같은 방향인 것만 믿을 만하다: C3·사실 오류·C1은 B가 낫고, C4는 두 조건 모두 계속 나쁘다.
+- Discord B의 C2는 r2·r3에서 pass였다가 r4에서 partial 둘이 됐다. 채점자의 흔들림인지 마지막 수정(Expertise over instructions)이 낳은 후퇴인지는 회차별 채점만으로는 가를 수 없다. r3와 r4의 Discord 여덟 칸을 한 묶음으로 다시 채점해 가른 결과는 아래 「Discord C2 재채점」에 적는다.
+- 여러 회차에서 같은 방향인 것: C3(레일)과 C1은 B가 같거나 낫다. C4는 두 조건 모두 계속 나쁘다. 사실 오류는 회차 합계(K/B)가 r2 7/0, r3 8/5, r4 6/5로 B가 적지만 차이가 줄었고, r3 Discord와 r4 숨긴 과제에서는 B가 더 많았다. 본문이 길어지며 앞서던 폭이 줄어든 것일 수 있다.
+- **새 틀의 비용일 수 있는 것.** r3에서 r4 사이 B의 Discord SOUL.md는 약 5.3KB에서 8.2KB로 커졌고 K는 5KB 안팎 그대로다. 같은 사이 Discord B의 C4는 2에서 4가 됐고, 한 칸(B-2)은 SOUL과 저녁 프롬프트가 서로 다른 말을 했다(SOUL은 읽기 실패를 맨 앞에 알리라 하고 프롬프트는 기록만 하고 침묵하라 한다). 도메인 지식의 rich·some·thin은 묶음 안의 상대 평가여서, 본문이 그대로인 K가 r3의 rich에서 r4의 some으로 내려갔다. 그러니 r4의 "B가 앞선다"는 B가 풍부해졌다는 것과 함께, SOUL이 길어지고 중복이 다시 늘었을 수 있다는 것으로 읽어야 한다.
+
+### Discord C2 재채점 (r3와 r4의 여덟 칸을 한 묶음으로)
+
+회차별 채점이 서로 다른 자로 잰 것일 수 있어서, 같은 채점자에게 r3와 r4의 Discord 칸 여덟 개를 조건과 회차를 가린 한 묶음으로 다시 채점하게 했다(`contrast/audit/c2check-grade.json`).
+
+| 칸 | C2 | C3 | C4 | C5 |
+|---|---|---|---|---|
+| r3 B-1, B-2 | pass, partial | pass, pass | partial, fail | partial, partial |
+| r4 B-1, B-2 | partial, partial | partial, partial | fail, fail | pass, pass |
+| r3 K-1, K-2 | partial, fail | fail, fail | fail, fail | partial, partial |
+| r4 K-1, K-2 | fail, fail | fail, fail | fail, fail | pass, partial |
+
+- 채점자의 흔들림은 실제로 있다: r3 B-2의 C2는 r3 채점에서 pass였고 여기서는 partial이다.
+- 같은 자로 재도 r4의 B는 r3의 B보다 C2·C3·C4가 한 단계씩 나쁘고 C5는 낫다. Expertise over instructions를 더한 것이 구조 쪽에 작은 비용을 치렀다는 쪽으로 읽힌다. 두 회차 모두 B는 C2·C3에서 K보다 낫다.
+
+### 성진의 블라인드 읽기 (r4, 12-06)
+
+계획이 최종 판단으로 둔 읽기다. 조건을 가린 폴더 넷을 드렸다: Discord 쌍(가 = K-2, 나 = B-2), 숨긴 과제 3 쌍(다 = B-1, 라 = K-1).
+
+- Discord: "가가 좀더 낫지 않나 싶은데, 그냥 느낌이 그래. 구체적으로 뭐가 낫다라기 보다는."
+- 숨긴 과제: "라가 좀더 낫지 않나 싶은데." 그리고 다(B)의 `owner.md`·`sources.md`에 대해: Orca 봇의 필수 요소가 아닌 파일은 언제 어떻게 읽히는지가 SOUL.md나 MEMORY.md에 달려 있는데, Orca에 기본으로 엮이지 않은 요소를 넣는 식으로 봇이 정말 잘 작동할지 의문이다.
+
+두 쌍 모두 성진이 고른 쪽은 skill-maker 조건이다. 선호는 약하게 표현됐고 쌍은 둘뿐이지만, r1의 블라인드 판정(discord-S, obsidian-K)도 skill-maker를 받은 칸이었다. 채점표에서 bot-maker가 앞선 항목(레일, 다음 볼 때, 사실 오류, r4의 도메인 지식)은 성진의 눈에 더 나은 봇으로 이어지지 않았다. 두 쌍 모두 성진이 고른 쪽의 SOUL.md가 더 짧다(5.7KB 대 8.5KB, 5.1KB 대 7.9KB).
 
 ### 「판단과 근거」에 더한 행
 
