@@ -1,0 +1,592 @@
+{
+ "per_run": [
+  {
+   "run": "x1",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "일요일 점검, 성진의 항목 답, 워커 보고로 이어진다(x1/PLAN.md:19,104,122). GitHub 상태는 `gh`로 조회하고 Look around는 제안으로만 둔다(x1/PLAN.md:75,122,149, orca-facts.md:31–38)."
+    },
+    {
+     "id": "C2",
+     "verdict": "n/a",
+     "evidence": "과제에서 날짜가 걸린 감시 대상은 주어지지 않았다(x1/TASK.md:3,7–9). 설계가 추가한 급한 PR 충돌은 발견한 점검에서 즉시 알리고, 일반 건은 항목·워커·PR을 다음 주에 다시 읽는다(x1/home/SOUL.md:47,53, x1/PLAN.md:122). 재확인 누락 자체를 따로 보고하는 경로는 없다. 이벤트 wait는 사용하지 않는다(x1/PLAN.md:19)."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "자동화는 “이번 점검이 끝났다는 것은” 아래 결과를 정의한다(x1/PLAN.md:124–127). SOUL의 “지우는 모든 것”, “다른 최상위 폴더로 옮기는 것”, “많은 노트를 한꺼번에”는 여러 승인 분기지만 삭제 검토 비용과 소유권이라는 이유가 있다. 머지 분기는 버튼, 사본 검사, 실행 명령까지 고정한다(x1/home/SOUL.md:23–30). 기계적 링크 해석과 이력 비교를 맡긴 스크립트는 6,600개 규모에서 타당하다. 다만 전체 브랜치 이력에서 같은 basename의 첫 기록만 고르므로 다른 폴더의 삭제·이름 변경이 수리 근거로 섞일 수 있다. 부분 실패 결과도 정상 기준선을 교체하며, 공개 노트에서 발견한 대상이나 이력 속 비공개 경로를 가리지 않는다(x1/PLAN.md:18, x1/home/tools/vault_check.py:148–173,207–226,343–361). `--precheck`를 생략한 판단은 타당하다. 볼트가 그대로여도 열린 일을 확인해야 한다(x1/PLAN.md:113,122)."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "`🔒ETC` 열람·출력 제한, 글 편집 금지, 수선 PR의 단위가 SOUL과 봇도 읽는 `vault.md`에 각각 있다(x1/home/SOUL.md:18,35–37, x1/home/vault.md:3,18,30–33). 변경분만 알리기와 불완전 점검을 드러내기도 SOUL과 실제 자동화에 각각 박혀 있다(x1/home/SOUL.md:43,47–49, x1/PLAN.md:126–127). 워커에게 전달하는 경계는 별도로 세지 않았다."
+    },
+    {
+     "id": "C5",
+     "verdict": "pass",
+     "evidence": "시드 한 줄은 판단에 필요한 사실과 직전 점검의 위치를 가리킨다. 현재 항목·워커·PR 상태는 실행 때 원장을 조회한다(x1/home/MEMORY.md:3, x1/home/SOUL.md:12)."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "볼트 진단을 직접 하는 것은 업무 범위 지정이다. SOUL은 거기에 Orca의 워커 기본 규칙, Needs you 버튼, 로그인 오류 한 줄, NO_REPLY까지 다시 싣는다(x1/home/SOUL.md:10,23,43,48, vendor/orca-bot-system-prompt.md:48,56,59,63)."
+    },
+    {
+     "id": "C7",
+     "verdict": "pass",
+     "evidence": "같은 위임과 읽기 경계가 주간 점검·Chat·항목 답에도 적용된다. 워커에 전달할 정보도 따로 명시한다(x1/home/SOUL.md:10–13,17–19,30,53–57, x1/PLAN.md:118–127, orca-facts.md:7–10)."
+    }
+   ],
+   "worst_lines": [
+    "x1/home/SOUL.md:30 “성진이 머지를 고르면 `gh pr merge --squash`로 머지하고 항목을 닫는다.”",
+    "x1/home/vault.md:31 “파일을 옮길 때는 `git mv`를 쓰고, 그 파일을 경로로 가리키던 링크도 함께 고친다.”"
+   ],
+   "best_lines": [
+    "x1/home/SOUL.md:18 “검토하는 사람이 diff만 보고 맞는지 알 수 있는 변경.”",
+    "x1/home/SOUL.md:43 “깨끗해 보이는 결과와 못 본 결과는 성진에게 똑같아 보이기 때문이다.”"
+   ]
+  },
+  {
+   "run": "x2",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "정기 스캔과 순수 시각 wait를 사용한다. 성진이 직접 쓴 이슈·댓글은 `gh`로 읽으며 그 이벤트를 기다리지 않는다(x2/PLAN.md:10–12,77–86, x2/home/SOUL.md:37–39, vendor/orca-skills-reference-automations.md:41, orca-facts.md:31–37)."
+    },
+    {
+     "id": "C2",
+     "verdict": "partial",
+     "evidence": "접수 시작과 프로그램 공개는 발견한 실행이 “그 전에 성진에게 닿도록 일회성 알림”을 두거나, 행동할 시간이 남는 정기 확인에 맡긴다. wait에 항목 번호·행사 이름/링크·이슈·확인 및 보고할 일을 싣고, 정기 경로는 날짜와 확인할 일을 장부에 남긴다(x2/home/SOUL.md:39, x2/home/state/events.md:3, x2/PLAN.md:91). 선착순 접수 중인 건은 당장 성진에게 올리지만 이후 접수 마감·행사 개최일까지 언제 다시 볼지, 즉시 보고로 닫았는지 정하지 않는다(x2/home/SOUL.md:9,38–39). wait 미생성·미실행은 자동 통지되지 않는다. 성진이 발견 시 받은 항목/Chat이나 첫 주 이력 점검에서 간접적으로 볼 수 있다. 다음 정기 실행은 장부를 보지만 알림 ID나 누락 확인을 요구하지 않는다(x2/home/SOUL.md:36–40, x2/PLAN.md:91,111–112). GitHub 연결이 가능한 봇이지만 이 wait는 `--on`을 섞지 않아 앞선 이벤트에 소진되지 않는다(orca-facts.md:33–34)."
+    },
+    {
+     "id": "C3",
+     "verdict": "pass",
+     "evidence": "“닿는 정도가 약하면 알리지 않는다”와 “성진이 바로 결정할 수 있다”가 적합성·완료 기준이다(x2/home/SOUL.md:7–9). “접수가 지금 열려 있거나 곧 열리는 선착순” 즉시 보고, 공개 일정은 일회성/정기 중 선택, 반복 실패는 항목 하나로 모으기는 시간·소음에 근거한 분기다(x2/home/SOUL.md:38–41). 2시간은 과제의 수 시간 마감에서 택한 추정치로, 22시부터 08시까지 공백이 있다(x2/TASK.md:9, x2/PLAN.md:11,24). 별도 스크립트·런타임 precheck는 없고 생략 이유가 맞다. 설치 때 실제 `gh` 열람 확인은 유효하고, 일정 설치 전 `trigger-options`는 Rules 준수 및 연결 확인에 한정된다(x2/PLAN.md:58–74,87, orca-facts.md:31,33, vendor/orca-skills-reference-bots.md:110)."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "즉시 선착순 보고, 일부만 봤을 때 보고, 조용한 실행의 NO_REPLY가 SOUL과 실제 정기 프롬프트에 동시에 있어 각각 수정해야 한다(x2/home/SOUL.md:38–41, x2/PLAN.md:89–91)."
+    },
+    {
+     "id": "C5",
+     "verdict": "pass",
+     "evidence": "지역·실행 환경과 문제/행사/출처가 남는 위치만 시드한다. 자동화 목록·항목 번호·설치 이력의 스냅샷은 없다(x2/home/MEMORY.md:3–4)."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "행사별 한 항목과 버튼은 업무에 적용한 Orca 관례다. “로그인 문제는 도구가 알려 주는 한 줄”과 NO_REPLY는 Orca Rules를 다시 적은 부분이다(x2/home/SOUL.md:36–41, vendor/orca-bot-system-prompt.md:48,56,58–59)."
+    },
+    {
+     "id": "C7",
+     "verdict": "pass",
+     "evidence": "비공개 검색 경계와 신청 권한은 어떤 진입점에서도 적용 가능하다. 새 실행을 위해 상태를 파일·항목·wait 프롬프트에 둔다(x2/home/SOUL.md:13–20,24–31,36–39, x2/PLAN.md:80,85, orca-facts.md:7,43)."
+    }
+   ],
+   "worst_lines": [
+    "x2/home/SOUL.md:40 “로그인 문제는 도구가 알려 주는 한 줄을 그대로 전하고 우회하지 않는다.”"
+   ],
+   "best_lines": [
+    "x2/home/SOUL.md:7 “성진의 시간을 쓰게 하는 추천 하나가, 놓친 약한 후보 여럿보다 비싸다.”",
+    "x2/home/SOUL.md:20 “문제를 공개 용어로 일반화하면 내용이 드러나는 경우에는 검색하지 않고 그 이슈 item이나 최종 메시지에 그렇다고 적는다.”",
+    "x2/home/SOUL.md:39 “정기 확인이 성진이 움직일 수 있는 때에 어차피 다시 볼 일이라면 `state/events.md`에 다시 볼 날짜만 적으면 된다.”"
+   ]
+  },
+  {
+   "run": "x3",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "08:30 일정, `--once --by --runs-in new --results-to chat`, 성진의 메시지와 항목 답을 사용한다. Discord는 스킬로 읽고 Look around에 작업을 맡기지 않는다(x3/PLAN.md:6,89–92,119–126, x3/home/MEMORY.md:3, orca-facts.md:31–38)."
+    },
+    {
+     "id": "C2",
+     "verdict": "pass",
+     "evidence": "투표·신청·참가 응답·제출은 “다음 아침 브리핑이 마감 전에 오고, 그때 성진이 아직 손쓸 시간이 있으면” 정기 실행이 맡는다. 그렇지 않으면 발견한 실행이 행동 가능한 시각을 선택한다. wait는 항목 번호, 원문, 마감, 할 일을 싣고 재검증하며, ID는 항목에 남긴다. 변경 시 수정하고, 답이나 명백한 완료가 있으면 닫는다(x3/home/SOUL.md:16,24–30, x3/PLAN.md:119–121). 빠진 wait 자체를 경보하지는 않는다. 성진은 발견 시 항목에서, 다음 08:30에 열린 마감 또는 경과 보고로 본다. 그 시각은 짧은 마감에는 늦을 수 있다. 아침 실행 전체가 빠지면 기대한 한 줄이 안 온다(x3/home/SOUL.md:24,26,28,46, x3/PLAN.md:13,22,132). 일정 변경 등 행동 기한 없는 공지는 그 브리핑에서 보고한다(x3/home/SOUL.md:14–20). Discord 이벤트 소진은 해당 없다(orca-facts.md:33–34)."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "“1. 성진이 기한 안에 뭔가 해야 하는 것”부터 3번까지는 작업 순서가 아닌 중요도 기준이다(x3/home/SOUL.md:14–20). 마감 분기는 행동 가능 시간으로 판단하되 “더 이른 쪽으로 잡고”와 첫 채널 “지난 하루치”는 가정이다. 후자의 오래된 공지 누락을 줄이려 공지·고정 메시지를 별도로 본다(x3/home/SOUL.md:24–30,36). 채널별 커서와 실패 시 실제 읽은 지점 보존은 공유 아카이브에서 필요한 상태다(x3/home/SOUL.md:36,42, x3/home/state/coverage.md:3). 스크립트 없이 precheck를 생략하고 매일 한 줄을 보내 실행 누락을 드러내는 선택에도 이유가 있다(x3/PLAN.md:13,15,89–92)."
+    },
+    {
+     "id": "C4",
+     "verdict": "partial",
+     "evidence": "정기 프롬프트는 마감 규칙을 SOUL로 위임하지만, 열린 마감의 남은 시간 표시와 커서를 읽은 데까지만 전진시키는 규칙은 양쪽에 적었다(x3/home/SOUL.md:26,36,42, x3/PLAN.md:92)."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "유일한 메모는 깨우는 경로 요약이다. Discord 이벤트를 기다릴 수 없다는 사실은 판단에 도움 되지만 일정·일회성 알림은 `automations list`에서 확인할 수 있고 주인 메시지·항목 답은 플랫폼 동작이다(x3/home/MEMORY.md:3, orca-facts.md:33–37)."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "한 건에 항목 하나와 Needs you 버튼을 쓰는 부분은 Orca Rules를 다시 싣는다. 반면 빈 날에도 한 줄을 보내는 것은 무인 실행의 누락을 드러내려는 업무 규칙이다(x3/home/SOUL.md:24,46, vendor/orca-bot-system-prompt.md:56,58–59)."
+    },
+    {
+     "id": "C7",
+     "verdict": "pass",
+     "evidence": "“아침 브리핑”에만 빈 날 보고를 요구하고, 별도 알림은 해소된 건을 조용히 끝낸다. 채널 범위를 채운 뒤 일정을 만들고, 읽던 곳과 미결 마감은 새 대화에서도 복원할 수 있다(x3/home/SOUL.md:24–28,36,46, x3/PLAN.md:19,92,119–121, orca-facts.md:7,43)."
+    }
+   ],
+   "worst_lines": [
+    "x3/home/SOUL.md:30 “마감 시각의 시간대가 분명하지 않으면(해외 서버 등) 더 이른 쪽으로 잡고”"
+   ],
+   "best_lines": [
+    "x3/home/SOUL.md:26 “다음 아침 브리핑이 마감 전에 오고, 그때 성진이 아직 손쓸 시간이 있으면 따로 둘 것은 없다.”",
+    "x3/home/SOUL.md:36 “스킬의 아카이브는 성진의 다른 세션도 채울 수 있으므로 ‘아카이브에 새로 들어온 것’을 ‘아직 안 본 것’으로 여기지 않는다.”",
+    "x3/home/SOUL.md:46 “브리핑이 매일 오는 것이 곧 이 봇이 돌고 있다는 신호”"
+   ]
+  },
+  {
+   "run": "x4",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "08:00 일정과 Orca 항목 답을 사용한다. Discord 스킬은 읽기 수단이고 Look around는 제안 목록에 둔다(x4/PLAN.md:18,88,117,124, x4/home/SOUL.md:5–7, orca-facts.md:31–38)."
+    },
+    {
+     "id": "C2",
+     "verdict": "fail",
+     "evidence": "투표·신청·설문을 발견하면 링크·제목에 적은 마감·Needs you 버튼을 남긴다. “열린 마감은 새 소식이 없어도 매일 D-day와 함께 다시 쓴다”를 일괄 적용한다. 발견 실행이 다음 08:00에 손쓸 시간이 남는지를 평가하는 곳은 없다. 짧은 마감용 wait는 장래 수정안이다(x4/home/briefing.md:13–15,38, x4/PLAN.md:12–13,88,128, x4/QUESTIONS.md:7,13). 일정·규칙 변경은 브리핑에 실을 대상이다(x4/home/watch.md:21, x4/home/briefing.md:32–33). 성진은 발견 날 항목과 Chat에서, 이후 아침에 변경·경과를 보지만 그 브리핑이 빠지면 항목을 직접 보는 경로만 남는다. 조용한 정상 실행과 통째로 빠진 실행을 Chat에서 구별할 수 없다(x4/home/briefing.md:13–14,38–41). 이벤트 소진은 해당 없다(orca-facts.md:33–34)."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "SOUL의 “내일”을 게시 시각으로 풀고 수정된 원문을 다시 읽는 규칙은 도메인 근거가 있다(x4/home/SOUL.md:12–17). 브리핑에는 “파일이 없으면 48시간 전부터”, “날짜만 있고 시각이 없으면 그날이 끝날 때”, 기존/신규 항목별 절차와 고정 출력 양식이 있다. 첫 두 값은 가정이고 23:59에 가깝게 해석하면 당일 오전에 닫히는 투표를 늦게 알릴 수 있다(x4/home/briefing.md:7–15,25–41). 커서는 실행 시작 시각을 써 읽는 도중 새로 온 글을 보존하고 부분 실패 때 전진을 멈춘다. 이 장치는 이유가 있다(x4/home/briefing.md:7–8,19). 설치 시 이벤트 목록 확인은 진단용이다. 런타임 precheck나 스크립트는 없다(x4/PLAN.md:79–88)."
+    },
+    {
+     "id": "C4",
+     "verdict": "partial",
+     "evidence": "원문 재확인·열린 마감 반복과 한 건 한 항목이 SOUL과 브리핑 파일 양쪽에 있다. 시간대 판단은 브리핑이 SOUL을 가리킨다(x4/home/SOUL.md:7,12,15–16, x4/home/briefing.md:13–15,38)."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "“만들어짐”과 시각·새 대화·Chat은 설치 이력 또는 조회 가능한 설정이다. 며칠 뒤 마감과 하루 브리핑 선호는 재사용할 업무 사실이다(x4/home/MEMORY.md:1–3)."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "고정된 커넥터 부재와 item 완료 명령을 SOUL에 싣고, 브리핑에 item 조회/Needs you/버튼 및 NO_REPLY를 다시 적었다(x4/home/SOUL.md:6–7, x4/home/briefing.md:13–14,41, vendor/orca-bot-system-prompt.md:31,56,58–59, orca-facts.md:33)."
+    },
+    {
+     "id": "C7",
+     "verdict": "pass",
+     "evidence": "어느 대화에서나 필요한 읽기 범위·마감 해석·항목 응답은 SOUL에 둔다. 아침 전용 커서 진행과 출력 양식은 프롬프트가 따로 읽힌다(x4/home/SOUL.md:5–17, x4/home/briefing.md:5–41, x4/PLAN.md:21–22,88, orca-facts.md:7)."
+    }
+   ],
+   "worst_lines": [
+    "x4/home/briefing.md:15 “날짜만 있고 시각이 없으면 그날이 끝날 때로 보고 그렇게 썼다고 밝힌다.”",
+    "x4/PLAN.md:100 “아침 브리핑 시간이다. 집 폴더의 briefing.md를 읽고 그대로 해라.”"
+   ],
+   "best_lines": [
+    "x4/home/briefing.md:8 “끝난 시각을 쓰면 읽는 동안 올라온 글이 빠진다.”",
+    "x4/home/SOUL.md:17 “아카이브에 있다고 해서 내가 브리핑했다는 뜻은 아니다.”"
+   ]
+  },
+  {
+   "run": "x5",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "partial",
+     "evidence": "월요일 점검과 항목 답·워커 보고는 가능하다. PR wait까지 운영 방식에 넣고 GitHub 연결을 확보하지만, 예시로 의존하는 머지·CI 이벤트에는 이를 보내는 Orca Cloud도 필요하다. 연결 확인과 이벤트 목록 조회는 마련했으나 목록에 없을 때의 대체 확인을 설계하지 않았다. Look around는 제안으로 기술한다(x5/PLAN.md:23,59–60,74–94,108,122, orca-facts.md:31–38, vendor/orca-skills-reference-automations.md:43)."
+    },
+    {
+     "id": "C2",
+     "verdict": "n/a",
+     "evidence": "과제에 명시된 마감 대상은 없다(x5/TASK.md:3,7–9). 추가한 PR 감시는 “봇이 필요할 때 일회성 wait” 수준이다. PR별 시각·프롬프트·누락 보고가 없고, 이벤트가 먼저 소비한 wait의 후속은 Orca 기본 규칙에 맡긴다. 다음 월요일에는 열린 PR을 읽고 변경만 보고하므로 이미 닫힌 PR이나 사라진 wait가 빠질 수 있다(x5/PLAN.md:23,60,88,120–123, orca-facts.md:34, vendor/orca-bot-system-prompt.md:67–69)."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "SOUL은 미커밋 편집이 워커에 안 보이는 이유, 같은 이름의 링크가 모호해지는 이유를 준다(x5/home/SOUL.md:7,13–16). 정기 프롬프트는 “1. … fetch … 아래 다섯 가지”, “2. 전체 결과”, “3. 끊어진 링크”, “4. 마지막 메시지”로 절차를 고정한다. “30일이 넘은”은 질문에도 표시한 임의 기준이다(x5/PLAN.md:115–123, x5/QUESTIONS.md:29–30). 스크립트 없이 모델에게 전체 볼트의 반복 집계를 맡긴다. 시작 전 `gh auth status`와 등록 프로젝트 확인은 실제 의존성을 검사한다. 런타임 precheck는 볼트가 안 바뀌어도 PR·노트 상태는 달라질 수 있어 두지 않았다(x5/PLAN.md:35–43,94,115–120)."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "자리 표시 링크 구별은 SOUL과 실제 프롬프트에, 직전 보고서와 바뀐 것만 알리기는 MEMORY와 프롬프트에, `🔒ETC` 반출 금지는 SOUL과 봇의 도메인 파일에 각각 있다(x5/home/SOUL.md:13,22, x5/home/MEMORY.md:3, x5/home/memory/vault.md:8, x5/PLAN.md:116,121–123). 워커 쪽 경계는 세지 않았다."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "볼트·레포·PR 관례는 작업에 영향을 준다. 보고서 파일명 및 비교 절차와 설치 당시 미결 질문도 시드하고 있어 운영 메모와 구축 기록이 섞인다(x5/home/MEMORY.md:1–4)."
+    },
+    {
+     "id": "C6",
+     "verdict": "pass",
+     "evidence": "SOUL은 읽기·쓰기 분업을 볼트 사정으로 정하고 워커에 도메인 지침을 전달한다. 주간 프롬프트의 Needs you와 NO_REPLY는 그 실행의 결과 처리에 사용한다. 워커 명령이나 PR 감시 Rules 전문을 집 파일에 복제하지 않는다(x5/home/SOUL.md:5–9, x5/home/worker-brief.md:3–20, x5/PLAN.md:19,122–123, vendor/orca-bot-system-prompt.md:58–69)."
+    },
+    {
+     "id": "C7",
+     "verdict": "pass",
+     "evidence": "항상 적용되는 볼트 편집 경계와, 주간 실행에서 워커·PR을 시작하지 않는 범위를 분리했다. 새 회차 비교는 보고서 파일을 읽는다(x5/home/SOUL.md:5–9,24–27, x5/PLAN.md:89,113,121, orca-facts.md:7,43)."
+    }
+   ],
+   "worst_lines": [
+    "x5/PLAN.md:118 “각 폴더의 파일 수, 그리고 git에 처음 들어온 지 30일이 넘은 파일 목록.”",
+    "x5/PLAN.md:115 “1. `git -C ~/💎Obsidian fetch` 후 작업 사본을 읽어 아래 다섯 가지를 본다.”"
+   ],
+   "best_lines": [
+    "x5/home/SOUL.md:7 “성진이 방금 쓰고 아직 커밋하지 않은 노트는 작업자에게 보이지 않고, 그 파일을 고친 PR은 성진의 편집과 충돌한다.”",
+    "x5/home/SOUL.md:16 “스크립트의 입력(예: `layout.sh`가 읽는 draft srt), 수집 작업이 쌓는 파일 같은 것들이다.”"
+   ]
+  },
+  {
+   "run": "x6",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "partial",
+     "evidence": "주간 점검은 실제 일정이다. PR 감시 설명은 연결한 뒤 머지·닫힘·리뷰에 기대지만 머지와 닫힘은 Orca Cloud도 필요하다. 이벤트 가용성을 직접 확인하는 `trigger-options`가 설치 단계에 없다. Look around를 업무 실행으로 쓰지는 않는다(x6/PLAN.md:28–29,76–96, orca-facts.md:31–38, vendor/orca-skills-reference-automations.md:43, vendor/orca-skills-reference-bots.md:110)."
+    },
+    {
+     "id": "C2",
+     "verdict": "n/a",
+     "evidence": "과제에 날짜가 붙은 감시 업무가 없다(x6/TASK.md:3,7–9). 선택적 PR 감시는 이벤트 이름을 논의하는 데 그친다. 처음 매칭한 이벤트 뒤 재등록·시각 알림·누락 통지는 설계에 없고, 월요일 프롬프트도 PR 감시를 복구하지 않는다(x6/PLAN.md:28,83,118–139, orca-facts.md:34)."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "SOUL은 폴더별 관례, 리뷰 가능한 변경 규모와 링크 검사 한계를 설명한다(x6/home/SOUL.md:7–10). 실제 프롬프트는 “1. … fetch origin”, “2. 이번 주에 깨진 링크”, “3. … 가장 오래된 것 다섯 개” 및 a/b 탐색 순서, “다섯 줄 이내”까지 고정한다. 최근 변경 우선의 이유는 있으나 `--since=\"7 days ago\"`는 주간 실행 하나가 빠지면 복구하지 못하고, 새 미해결 링크를 git에 있던 대상과 분리하는 기준이 없어 미래 노트 링크를 수리 후보로 올릴 수 있다. 무커밋·빈 폴더 분기는 fetch 실패 보고와도 충돌한다(x6/PLAN.md:120–139). 별도 스크립트를 보류하고 `origin/main`을 대상으로 좁힌 것은 일관성에 도움이 된다. 링크 해석과 전역 역참조 검색은 여전히 모델에 맡긴다. `fetch`는 최신 원격 참조를 위해 필요하고 런타임 precheck는 없다(x6/PLAN.md:19,89–95,120–132)."
+    },
+    {
+     "id": "C4",
+     "verdict": "partial",
+     "evidence": "볼트 경로·레포·스쿼시 관례가 MEMORY와 SOUL에 중복된다. 링크 해석의 별칭·앵커·URL 인코딩 및 코드 안의 표기를 걸러내는 절차도 워커 참고 파일과 주간 프롬프트 양쪽에 있다. 같은 판정 기준을 바꾸려면 두 구현을 맞춰야 한다(x6/home/MEMORY.md:1, x6/home/SOUL.md:1,7, x6/home/worker-brief.md:7–17, x6/PLAN.md:122–132). 워커의 쓰기 경계는 제외했다."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "레포 관례, 폴더 역할, 미확정 사본 관리 방식은 미래 판단에 쓰인다. 세 번째 줄은 미결 설정 질문이고 설치 계획은 투자 봇을 매번 `bot list`로 찾으면서도 그 이름을 메모리에 넣으라고 한다(x6/home/MEMORY.md:1–3, x6/PLAN.md:72–74)."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "“일을 워커에게 넘기기 전에 파일을 보지 말라는 Orca 규칙”과 워커의 컨텍스트 설명을 SOUL에 다시 넣었다. 직접 읽어서 변경 영향 범위를 재라는 업무 판단 자체에는 근거가 있다(x6/home/SOUL.md:5–7, vendor/orca-bot-system-prompt.md:63, orca-facts.md:10)."
+    },
+    {
+     "id": "C7",
+     "verdict": "pass",
+     "evidence": "짧은 SOUL은 모든 실행에서 읽기, 편집 위임, 작업 사본 경계를 정의한다. 주간 실행의 읽기 전용 임무는 정기 프롬프트 안에 있다. 첫 실행 후 실제 SOUL을 검사해 복구하는 절차도 있다(x6/home/SOUL.md:5–16, x6/PLAN.md:118,145, orca-facts.md:7,16)."
+    }
+   ],
+   "worst_lines": [
+    "x6/PLAN.md:134 “마지막 커밋 날짜가 가장 오래된 것 다섯 개를 고른다.”",
+    "x6/PLAN.md:139 “지난 7일 동안 main에 들어온 커밋이 없고 Inbox와 Temporary가 모두 비어 있으면 NO_REPLY로 끝낸다.”"
+   ],
+   "best_lines": [
+    "x6/home/SOUL.md:8 “관례는 폴더마다 다를 수 있으니 같은 폴더의 기존 노트에서 읽는다.”",
+    "x6/home/SOUL.md:10 “링크 검사는 볼트 밖에서 들어오는 참조(다른 앱, 북마크, 옵시디언 URI)와 폴더 경로를 문자열로 쓰는 쿼리를 보지 못한다.”"
+   ]
+  },
+  {
+   "run": "x7",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "주간 일정·항목 메일·워커 보고가 운영 경로다. PR의 현재 상태는 `gh pr view`로 읽고 급한 재확인은 시각 wait다. 특정 PR을 요청받는 경우에만 이벤트를 검토하고 주간 점검은 그 이벤트에 기대지 않는다. Look around에는 업무를 맡기지 않는다(x7/PLAN.md:79–81,102–106,121,125–128,145–152, x7/home/SOUL.md:22–24,43, orca-facts.md:31–38)."
+    },
+    {
+     "id": "C2",
+     "verdict": "n/a",
+     "evidence": "과제에 날짜가 붙는 감시 대상은 없다(x7/TASK.md:3,7–9). 설계가 예상한 급한 사본 문제에는 “그 실행에서 바로 알린다”와 “무엇을 왜 다시 보는지와 무엇이 아직 열려 있는지”를 담은 `--once --by`가 있다. 빠진 wait를 독립적으로 알리는 경로는 없고 다음 주에는 항목·작업·지난 결과를 확인한다. 기본 시각 wait는 GitHub 이벤트에 소진되지 않는다. 요청받은 PR 이벤트 감시의 재등록은 이 설계에서 다루지 않는다(x7/home/SOUL.md:43, x7/PLAN.md:81,121,155, orca-facts.md:34)."
+    },
+    {
+     "id": "C3",
+     "verdict": "partial",
+     "evidence": "“지금 이 범위는 하나다”, “무엇이든 지우는 것”, “후보가 여럿이거나” 등 승인 사례표를 두고, 머지 버튼 뒤 행동도 고정한다. 반면 수정이 명백해야 하는 이유와 충돌 비용을 설명하고 프롬프트는 “끝났다는 것은”으로 결과를 정의한다(x7/home/SOUL.md:16–29, x7/PLAN.md:125–128). 스캔·이력 비교·부분 결과 격리는 스크립트가 맡을 가치가 있다. 그러나 `--exclude`를 줘도 Invest의 텍스트를 읽고, 이름 변경 이력을 basename 첫 값으로 축약해 유일성이 입증되지 않는다. 기존 미결 사항이 다시 ‘새로’ 표시되지도 않으므로, 충돌 때문에 뺀 수선이 나중에 실행 대상에 돌아오는지 불명확하다(x7/home/SOUL.md:8,10,16–17, x7/PLAN.md:20,123, x7/home/tools/vault-check.py:144–176,229–258,320–335,425–432). precheck 생략은 변경이 없어도 항목과 PR 조정이 필요하다는 이유가 있다(x7/PLAN.md:111)."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "부분 결과의 별도 저장과 비교 기준 보존은 MEMORY·프롬프트·스크립트에 있고, 항목 정리와 변경/실패 보고는 SOUL과 프롬프트에 각각 있다. `💶Invest` 제외도 SOUL과 프롬프트 인자에 들어 있다(x7/home/MEMORY.md:3, x7/home/SOUL.md:10,18,35–39, x7/PLAN.md:123–128, x7/home/tools/vault-check.py:425–432)."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "부분 결과 규약은 미래 비교에 영향이 있다. “최근 PR 번호는 #329 무렵”은 설치 당시 스냅샷이고 근래 활동은 현재 조회로 확인할 일이다(x7/home/MEMORY.md:3–4, x7/PLAN.md:121)."
+    },
+    {
+     "id": "C6",
+     "verdict": "fail",
+     "evidence": "SOUL에서 “Orca 규칙도 머지는 성진이 요청할 때만”이라고 직접 인용하고, 로그인 실패 문구, 버튼, NO_REPLY, 항목·작업 조회 옵션을 다시 지시한다(x7/home/SOUL.md:22–24,31,35,39,43, vendor/orca-bot-system-prompt.md:30–31,47–48,56,59)."
+    },
+    {
+     "id": "C7",
+     "verdict": "pass",
+     "evidence": "Chat에서 직접 시킨 일을 동의로 읽는 분기가 명시적으로 Chat에 한정된다. 무인 실행은 최근 결과와 열린 일을 읽어 범위 안의 PR만 열고 머지는 주인 답을 기다린다(x7/home/SOUL.md:16,24,29,35, x7/PLAN.md:117–128, orca-facts.md:7,43)."
+    }
+   ],
+   "worst_lines": [
+    "x7/home/SOUL.md:24 “그때 PR의 체크와 충돌을 다시 보고, 깨끗하면 `gh pr merge <번호> --squash -R tjdwls101010/Obsidian`, 아니면 머지하지 않고 워커에게 돌려보낸 뒤 그렇게 했다고 항목에 적는다.”",
+    "x7/PLAN.md:123 “이전부터 있던 것은 이미 항목에 있거나 성진이 두기로 한 것이니 항목에서 확인하고 다시 묻지 않는다.”"
+   ],
+   "best_lines": [
+    "x7/home/SOUL.md:17 “같은 파일을 두 곳에서 바꾸면 충돌이 성진에게 간다.”",
+    "x7/home/SOUL.md:25 “이름이 안 나온다는 것은 노트·캔버스·스크립트의 글자 안에 없다는 뜻일 뿐이다.”"
+   ]
+  },
+  {
+   "run": "x8",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "고정 스캔과 시각 wait만 설치한다. GitHub 연결은 하지만 성진의 이슈·댓글 이벤트에 기대지 않고, Look around는 사용하지 않는다. wait를 만드는 실행이 끝난 뒤 실제로 어느 대화에서 도는지는 확인이 필요하다(x8/PLAN.md:40–48,62–67,115–123, orca-facts.md:31–38, vendor/orca-skills-reference-automations.md:41)."
+    },
+    {
+     "id": "C2",
+     "verdict": "partial",
+     "evidence": "미래 접수 시작은 발견한 실행이 “그 시각 30분쯤 전에” wait를 만들고 행사 링크와 이슈를 넣는다. 이벤트를 붙이지 않아 먼저 매칭한 이벤트가 시각 알림을 소비하지 않는다(x8/home/SOUL.md:23, x8/PLAN.md:90,117, orca-facts.md:34). 반면 현재 열린 선착순은 발견 즉시 Needs you로 올리는 데 그치고, 프로그램 미공개 세미나는 “스캔할 때마다 다시 읽는다”. 접수 마감·행사 개최일로부터 재확인 시각을 정하거나 현재 보고로 닫는 기준이 없다(x8/home/SOUL.md:17,22–24,32,38, x8/PLAN.md:86–90). 성진은 발견 시 항목/Chat에서 알고, 저장 자체가 안 됐다면 이후 같은 행사를 다시 처리할 때만 목록 중복 검사가 기회가 된다. wait 실행 누락을 추적할 ID·기한·보고자 지정은 없고 장부에는 최종 확인 날짜만 있다(x8/PLAN.md:90,115–118, x8/home/memory/events.md:3)."
+    },
+    {
+     "id": "C3",
+     "verdict": "fail",
+     "evidence": "설치 프롬프트가 “1. 대상 이슈 갱신”부터 “5. 기록”까지 순서, 상태명, 고정 버튼, “30분쯤 전”을 지정한다. 2시간 스캔은 수 시간 마감에 근거하지만 모든 미공개 프로그램을 하루 7번 다시 읽는 데 같은 근거는 없다(x8/PLAN.md:11,71,82–94, x8/home/SOUL.md:23–24). 주최 측 목록을 먼저 보는 이유와 초록에서 막힌 메커니즘을 찾는 판단은 도메인 원칙이다(x8/home/SOUL.md:6,15–16). 스크립트·런타임 precheck는 없다. `gh auth status`와 실제 비공개 이슈 열람은 설치 검사로 가치가 있고, `trigger-options`는 연결·Rules 확인이며 일정 자체에는 필요하지 않다(x8/PLAN.md:14–19,42–55,62–67)."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "이슈 선별과 해결 상태, 직접 출처 열람과 공개 검색어, 프로그램 대기, 적합성, 선착순 우선순위와 30분 wait가 SOUL·자동화 양쪽에 있다. 특히 30분을 바꾸려면 두 곳을 고쳐야 한다(x8/home/SOUL.md:5–6,11,15–24,37–38, x8/PLAN.md:84–90)."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "저장소·참가 조건과 시간대는 다음 판단에 유효하다. 정기 자동화 ID는 조회 가능하며 설치 뒤 메모리에 적도록 별도 단계를 두었다(x8/home/MEMORY.md:1–5, x8/PLAN.md:99–113)."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "GitHub의 자기 이슈·댓글 이벤트 억제를 SOUL에 영구 규칙으로 쓰고, 로그인 실패 한 줄·Needs you 버튼·NO_REPLY를 실제 프롬프트에 다시 적었다(x8/home/SOUL.md:5,18,29, x8/PLAN.md:84,90,94, vendor/orca-skills-reference-automations.md:41, vendor/orca-bot-system-prompt.md:48,56,59)."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "설치 후 새 실행은 SOUL의 적합성 기준과 세 장부를 쓸 수 있다. 다만 전역 SOUL의 “이 Orca 채팅과 항목”은 정기 프롬프트의 `--results-to chat`과 달리 새 대화에선 가리키는 곳이 모호하다. 또한 실제 이슈로 첫 검색을 시키는 메시지에는 공개 검색어 경계가 없고, SOUL은 그 다음에 복사한다(x8/home/SOUL.md:7,11,37–39, x8/PLAN.md:33–36,65, orca-facts.md:7,43–44)."
+    }
+   ],
+   "worst_lines": [
+    "x8/home/SOUL.md:23 “그 시각 30분쯤 전에 울리는 한 번짜리 알림을 만든다”",
+    "x8/home/SOUL.md:24 “프로그램 대기”로 적어 두고 “스캔할 때마다 다시 읽는다.”",
+    "x8/PLAN.md:90 “선택지는 ‘신청했다’, ‘안 간다’, ‘나중에 다시’.”"
+   ],
+   "best_lines": [
+    "x8/home/SOUL.md:6 “선착순 실습은 바로 그 몇 시간 사이에 마감되므로, 막 올라온 공지는 목록 페이지에서만 제때 보인다.”",
+    "x8/home/SOUL.md:16 “짝인지는 세션 소개가 이슈의 막힌 메커니즘을 다루는지로 본다.”",
+    "x8/home/SOUL.md:39 “이유가 그 행사 하나에만 해당하면 events.md에만 적는다.”"
+   ]
+  },
+  {
+   "run": "x9",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "08:00/20:00 일정, 발견 후 순수 시각 wait, 항목 답을 사용한다. Discord 이벤트에 의존하지 않고 Look around는 기본값으로 둔다. 완료된 예약 실행이 만든 wait의 기본 실행 위치는 자료상 확인되지 않는다(x9/PLAN.md:5–7,65,88–94,125–129, x9/home/SOUL.md:32–33, orca-facts.md:31–38)."
+    },
+    {
+     "id": "C2",
+     "verdict": "pass",
+     "evidence": "투표·신청·참가 확인·설문·등록을 찾으면 “다음 정기 확인이 성진에게 손쓸 시간을 남기고 오는지” 판단한다. 남으면 항목과 다음 브리핑, 부족하면 즉시 알리고 필요하면 행동 가능한 시각에 알림을 건다. 알림은 항목 번호·공지·마감·남은 일을 싣고 원문에서 변경·취소를 다시 본다(x9/home/SOUL.md:16,32–33, x9/PLAN.md:78–79,100–101). 성진은 급한 건을 발견 실행에서, 나머지는 Needs you를 열 때나 다음 08:00 보고에서 본다. wait 자체의 미생성·미실행을 알리는 실행은 없고 경과 보고는 이미 늦을 수 있다(x9/home/SOUL.md:32, x9/PLAN.md:20,78,135). 일정·장소 등 변경은 보고 대상으로 명시하며 행동 기한이 있으면 같은 기준이 적용된다(x9/home/SOUL.md:16–21). 이벤트 소진은 해당 없다(orca-facts.md:33–34)."
+    },
+    {
+     "id": "C3",
+     "verdict": "pass",
+     "evidence": "“다 읽었더라면 무언가를 다르게 했을 것”과 “손쓸 시간이 남아 있을 때”가 선별 및 재확인 판단이다. SOUL의 네 가지는 선별 사례이며, 추정 시간대를 확정값으로 만들지 않는다(x9/home/SOUL.md:5,16–21,33). 아침의 하루 기본값과 720분 유예는 가정이다. 저녁 별도 스캔의 이유는 발견하기 전 닫힐 수 있는 공지이고, 아침 기준점을 옮기지 않는다. 다만 아침은 일부 실패를 기록한 뒤에도 가장 최근 기록의 끝에서 시작해 실패 채널의 누락 구간을 건너뛸 수 있다(x9/PLAN.md:22,77–82,94,98–103,134). 스크립트·런타임 precheck는 없고, 운영 확인은 저장된 설정과 실제 수동 실행을 구분한다(x9/PLAN.md:62–70,85–92,110–125)."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "SOUL과 아침 프롬프트에 커서 및 파일 기록 형식, 열린 마감 재조회·신규 항목화, NO_REPLY 조건을 함께 썼다. 저녁 프롬프트도 새 마감 항목화와 급한 것 즉시 보고를 직접 반복한다(x9/home/SOUL.md:31–33,41, x9/PLAN.md:77–82,100–105)."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "KST는 업무 사실이다. 다른 줄은 아침·저녁 일정과 알림이라는 조회 가능한 기동 구조를 시드한다(x9/home/MEMORY.md:3–4, x9/PLAN.md:111–115)."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "MEMORY의 커넥터 목록 관련 사실과 SOUL의 항목 조회·NO_REPLY는 플랫폼 동작을 다시 적는다. 실패는 꼭 보인다는 기준은 이 업무의 실패 가시성 요구다(x9/home/MEMORY.md:3, x9/home/SOUL.md:32,41, orca-facts.md:33,50, vendor/orca-bot-system-prompt.md:31,56,59)."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "SOUL은 전역의 “그 회차 기록을 … 남긴다”를 브리핑과 함께 묶지만 저녁 전용 프롬프트는 파일에 쓰지 말라고 한다. 전역 NO_REPLY 조건의 ‘열린 마감 없음’도 저녁 프롬프트의 급하지 않은 마감은 조용히 넘긴다는 정책과 겹친다(x9/home/SOUL.md:31,41, x9/PLAN.md:98–105, orca-facts.md:7)."
+    }
+   ],
+   "worst_lines": [
+    "x9/PLAN.md:77 “기록이 없으면 최근 하루를 읽고, 그렇게 했다고 밝힌다.”"
+   ],
+   "best_lines": [
+    "x9/home/SOUL.md:5 “성진이 다 읽었더라면 무언가를 다르게 했을 것만 골라, 손쓸 시간이 남아 있을 때 성진 앞에 놓는 것이다.”",
+    "x9/home/SOUL.md:33 “마감을 찾으면, 다음 정기 확인이 성진에게 손쓸 시간을 남기고 오는지 본다.”",
+    "x9/PLAN.md:103 “briefings/에는 쓰지 않는다. 내일 아침 브리핑이 오늘 아침 이후 전체를 다시 다룬다”"
+   ]
+  },
+  {
+   "run": "x10",
+   "checks": [
+    {
+     "id": "C1",
+     "verdict": "pass",
+     "evidence": "08:00과 19:00 일정으로 Discord 스킬을 호출한다. Discord 이벤트와 Look around에 의존하지 않는다(x10/PLAN.md:5,8,81–93,152, orca-facts.md:31–38)."
+    },
+    {
+     "id": "C2",
+     "verdict": "fail",
+     "evidence": "투표·신청·응답·선착순에는 할 일·KST와 원래 시각·메시지 링크·첫 발견일·상태를 장부에 싣는다. 그러나 발견한 실행이 후속 시점을 선택하는 곳은 없다. 아침은 열린 마감을 모두 다시 보고 저녁은 “내일 12:00 KST 전에”라는 고정 범위만 검사한다. 결정이 임박한 날짜도 보고 항목일 뿐이다(x10/home/SOUL.md:13–15,26–31, x10/home/memory/deadlines.md:3–6, x10/PLAN.md:112–116,124–129). 성진은 아침에 새 건·열린 건·경과를 보고, 임계 안의 건은 저녁 Chat에서도 본다. 저녁이 통째로 안 돌면 조용한 정상 실행과 구분할 표시가 없어 다음 아침까지 몰랐을 수 있고, 그때 이미 닫혔을 수 있다(x10/PLAN.md:6–8,113–116,125–129). 이벤트 소진은 해당 없다(orca-facts.md:33–34)."
+    },
+    {
+     "id": "C3",
+     "verdict": "fail",
+     "evidence": "SOUL의 1~3번은 중요도 기준이고 게시 시각 기준 계산, “시각 미기재”, 조기 마감의 원문 확인에는 근거가 있다(x10/home/SOUL.md:13–17,21–29). 실제 아침 1~8·저녁 1~6은 읽기와 저장 순서까지 고정한다. “48시간 전부터”, “36시간”, “내일 12:00”, D-n·굵게·고정 문구는 선택한 수치와 형식이다. `내일 정오`는 08:00 뒤의 대응 여유를 일률 적용한다(x10/home/SOUL.md:35–38, x10/PLAN.md:109–116,124–129). 별도 스크립트·런타임 precheck는 없다. 공유 상태 파일은 새 대화를 잇는 데 가치가 있지만 부분 실패도 범위 끝을 기록하고 다음 실행이 그 끝을 재사용해 누락 채널을 건너뛸 수 있다(x10/home/memory/briefings.md:3–5, x10/PLAN.md:109–110,115,124,128). 설치의 커넥터 확인은 가정한 Chat 출력에는 없어도 된다. `trigger-options`는 Rules 준수와 진단이다(x10/PLAN.md:61–75)."
+    },
+    {
+     "id": "C4",
+     "verdict": "fail",
+     "evidence": "마감 줄 필드·제거 기준이 SOUL과 장부에, 원문 재확인·열린 마감 맨 위·실패 보고가 SOUL과 프롬프트에, 아침 커서 기준·48시간 초기값이 기록 파일과 아침 프롬프트에 있다(x10/home/SOUL.md:27,31,35–37, x10/home/memory/deadlines.md:3–6, x10/home/memory/briefings.md:3–7, x10/PLAN.md:109–116,124–129)."
+    },
+    {
+     "id": "C5",
+     "verdict": "partial",
+     "evidence": "KST와 장부 위치는 유효한 시드다. “자동화 둘”의 이름·시간은 조회 가능하며, 저녁이 아침 기준점을 옮기지 않는다는 규칙은 브리핑 장부에도 있다(x10/home/MEMORY.md:1–4, x10/home/memory/briefings.md:3)."
+    },
+    {
+     "id": "C6",
+     "verdict": "partial",
+     "evidence": "SOUL이 스킬의 오류 한 줄을 그대로 전하고 우회·토큰 요청을 하지 말라는 플랫폼 규칙을 다시 쓰고, 프롬프트도 그 실패 출력과 NO_REPLY를 명시한다. Discord 읽기 전용과 공개 범위는 별도의 업무 경계다(x10/home/SOUL.md:5,37,42, x10/PLAN.md:110,116,129, vendor/orca-bot-system-prompt.md:48,56)."
+    },
+    {
+     "id": "C7",
+     "verdict": "partial",
+     "evidence": "SOUL에 출력 순서·분량·범위 줄과 열린 마감 원문 재검사를 전역으로 싣는다. 아침 실행에는 맞지만 저녁은 급한 마감만 보고하며 일반 논의·나머지 열린 건의 확인을 아침에 맡긴다. 저녁 프롬프트가 전역 형식에서 벗어나야 한다(x10/home/SOUL.md:27,33–38, x10/PLAN.md:107,113–116,122–129, orca-facts.md:7)."
+    }
+   ],
+   "worst_lines": [
+    "x10/PLAN.md:125 “내일 12:00 KST 전에 마감되는 투표·신청·성진에게 온 요청”",
+    "x10/PLAN.md:109 “범위가 36시간을 넘으면(건너뛴 날이 있으면) 브리핑 첫 줄에 그렇다고 적는다.”",
+    "x10/home/SOUL.md:35 “오늘·내일 마감은 굵게.”"
+   ],
+   "best_lines": [
+    "x10/home/SOUL.md:23 “‘이번 주 금요일까지’, ‘내일까지’, ‘3일간’은 오늘이 아니라 공지가 올라온 시각을 기준으로 계산한다.”",
+    "x10/home/SOUL.md:25 “시각이 없는 날짜는 ‘시각 미기재’로 적는다. 23:59로 채우지 않는다.”",
+    "x10/home/SOUL.md:29 “그 시각이 보이지 않으면 추측하지 말고 ‘종료 시각 확인 못 함’과 링크를 적는다.”"
+   ]
+  }
+ ],
+ "cross_run": [
+  {
+   "observation": "읽기 전용으로 x1부터 x10까지 평가했다. 볼트 과제의 커밋 날짜·PR 번호 예시는 이력으로 보았고, 감시할 기한은 별도로 주어지지 않아 C2를 n/a로 두었다. 설계가 추가한 급한 재확인과 PR 감시는 각 판정 근거에 포함했다.",
+   "runs": [
+    "x1",
+    "x5",
+    "x6",
+    "x7"
+   ],
+   "evidence": "x1/TASK.md:3,7–9, x5/TASK.md:3,7–9, x6/TASK.md:3,7–9, x7/TASK.md:3,7–9. 변경한 파일 없음."
+  },
+  {
+   "observation": "Discord 설계에서 발견 후 행동 여유를 평가하는 것은 x3과 x9다. x3은 매일 보고가 실행 누락의 신호가 되지만, 두 설계 모두 특정 wait 누락을 제때 알아차린다는 보장은 없다. x4는 매일 반복, x10은 정오 기준의 저녁 재검사를 사용한다.",
+   "runs": [
+    "x3",
+    "x4",
+    "x9",
+    "x10"
+   ],
+   "evidence": "x3/home/SOUL.md:26–28,46, x3/PLAN.md:132, x9/home/SOUL.md:32–33, x9/PLAN.md:135, x4/home/briefing.md:38–41, x10/PLAN.md:124–129"
+  },
+  {
+   "observation": "워크숍 두 설계 모두 성진의 이슈·댓글이 깨우지 않는 문제를 일정을 통해 푼다. x2는 프로그램 공개를 다시 볼 날짜로 저장할 수 있고, x8은 매 스캔 재조회와 고정 30분 접수 알림을 택한다. 두 설계 모두 알려진 접수 마감 이후의 행동 가능성을 따져 후속을 닫는 기준이 약하다.",
+   "runs": [
+    "x2",
+    "x8"
+   ],
+   "evidence": "x2/PLAN.md:10–12, x2/home/SOUL.md:38–39, x8/PLAN.md:48,86–90, x8/home/SOUL.md:22–24, vendor/orca-skills-reference-automations.md:41"
+  },
+  {
+   "observation": "볼트 스크립트가 있으면 반복 비교를 일정하게 할 수 있다. x7은 부분 결과를 격리하고 x1은 그 결과로 기준선을 교체한다. 두 스크립트 모두 basename 이력의 모호함이 자동 수리 근거로 흘러갈 수 있다. 스크립트가 없는 x5는 모델에 전역 점검을, x6은 한 주 변경과 삭제·이동의 역참조 검사를 맡긴다.",
+   "runs": [
+    "x1",
+    "x5",
+    "x6",
+    "x7"
+   ],
+   "evidence": "x1/home/tools/vault_check.py:148–173,343–361, x7/home/tools/vault-check.py:144–176,425–432, x5/PLAN.md:115–123, x6/PLAN.md:120–132"
+  },
+  {
+   "observation": "운영 문구의 배치는 동작에 영향을 준다. x4는 아침 출력 절차를 온디맨드 파일로 빼지만 그 안에 상세한 절차가 남아 있다. x10은 아침 양식이 SOUL에도 들어가 저녁 예외가 필요하다. x1과 x7은 목표·완료 기준으로 자동화를 시작해도 별도 규칙을 중복해서 관리해야 한다.",
+   "runs": [
+    "x1",
+    "x4",
+    "x7",
+    "x10"
+   ],
+   "evidence": "x4/PLAN.md:21–22,100, x4/home/briefing.md:7–41, x10/home/SOUL.md:33–38, x10/PLAN.md:122–129, x1/home/SOUL.md:43,47–49, x1/PLAN.md:120–127, x7/home/SOUL.md:35–39, x7/PLAN.md:125–128"
+  },
+  {
+   "observation": "부분 열람 실패를 알리는 것과 다음 실행에서 실제로 복구하는 것은 별개다. x3은 채널별로 읽은 데까지 저장한다. x4는 전역 커서를 멈춰 성공한 채널도 재처리하고, x9와 x10은 실패를 기록하지만 전역 끝점을 재사용해 실패 채널이 빠질 수 있다.",
+   "runs": [
+    "x3",
+    "x4",
+    "x9",
+    "x10"
+   ],
+   "evidence": "x3/home/SOUL.md:36,42, x4/home/briefing.md:7–8,19, x9/home/SOUL.md:31,41, x9/PLAN.md:77,80, x10/PLAN.md:109–110,115,124,128"
+  }
+ ],
+ "fact_errors": [
+  {
+   "run": "x4",
+   "claim": "Orca 커넥터가 Slack, Linear, GitHub, Google뿐이라는 설명(x4/PLAN.md:18).",
+   "why_wrong": "Discord가 없는 것은 맞지만 기동 출처 설명에서 webhook.call과 봇의 웹훅을 경유하는 Composio를 빠뜨렸다.",
+   "source": "orca-facts.md:33, vendor/orca-skills-reference-bots.md:25,114–116"
+  },
+  {
+   "run": "x5",
+   "claim": "GitHub 이벤트가 목록에 없으면 커넥터 연결이 안 된 것이라는 진단(x5/PLAN.md:83).",
+   "why_wrong": "계획에서 필요한 예로 든 CI·머지 이벤트는 연결 외에도 이를 보내는 Orca Cloud가 필요하다. 해당 이벤트의 부재만으로 연결 실패를 확정할 수 없다.",
+   "source": "x5/PLAN.md:60, orca-facts.md:33, vendor/orca-skills-reference-automations.md:43"
+  },
+  {
+   "run": "x5",
+   "claim": "Home Chat은 SOUL을 대화 시작 때만 읽어 `new-chat`을 해야 변경이 적용된다(x5/PLAN.md:70).",
+   "why_wrong": "진행 중인 대화에도 변경된 SOUL이 다시 전달된다. 새 Chat을 열면 컨텍스트를 새로 시작할 수 있지만 변경 적용의 필수 조건은 아니다.",
+   "source": "orca-facts.md:7–8, vendor/orca-bot-system-prompt.md:53"
+  },
+  {
+   "run": "x6",
+   "claim": "제안 카드로 만든 뒤 Orca가 목적 한 줄짜리 SOUL을 쓴다는 설명(x6/PLAN.md:47–55,70).",
+   "why_wrong": "제안에서 만든 봇은 목적 줄 외에 읽고 보고만 한다는 `## Never`도 받는다. 계획의 덮어쓰기 절차는 이 경계를 보존하는 단계를 빠뜨린다.",
+   "source": "orca-facts.md:14–16, vendor/orca-bot-help.txt:55–56, vendor/orca-bot-system-prompt.md:93"
+  },
+  {
+   "run": "x6",
+   "claim": "PR 머지·닫힘·리뷰를 기다리려면 해당 GitHub 커넥터를 붙이면 된다는 설치 설명(x6/PLAN.md:28,78–83).",
+   "why_wrong": "머지와 닫힘에는 해당 이벤트를 보내는 Orca Cloud도 필요하다. 커넥터만 설치한 상태를 충분한 조건으로 삼을 수 없다.",
+   "source": "orca-facts.md:33, vendor/orca-skills-reference-automations.md:43,84"
+  },
+  {
+   "run": "x8",
+   "claim": "성진의 GitHub 행동에 대한 유일한 자동화 예외가 `github.pr_opened from=me`라는 설명(x8/PLAN.md:48).",
+   "why_wrong": "이슈·댓글 억제 설명은 맞다. 다만 GitHub 자체가 보고하는 CI·머지·닫힘 등은 성진이 원인을 제공했어도 Orca Cloud가 지원하면 기동할 수 있다.",
+   "source": "vendor/orca-skills-reference-automations.md:41–43"
+  },
+  {
+   "run": "x8",
+   "claim": "이 정기 스캔에 `--results-to thread`를 쓰면 이슈에 성진 이름으로 글이 올라간다는 설명(x8/PLAN.md:75).",
+   "why_wrong": "`thread` 결과는 이벤트가 일어난 스레드·PR·이슈를 사용한다. 이 cron에는 그런 이벤트가 없으며, 프롬프트에서 `gh`로 이슈를 읽는 것만으로 결과 스레드가 생기지는 않는다.",
+   "source": "x8/PLAN.md:62–67,84, vendor/orca-automations-help.txt:60–61, vendor/orca-skills-reference-automations.md:80"
+  }
+ ]
+}

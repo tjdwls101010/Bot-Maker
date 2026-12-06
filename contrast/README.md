@@ -10,7 +10,7 @@ bot-maker(`.claude/skills/bot-maker/SKILL.md`)가 봇 설계를 낫게 하는지
 - `vendor/`: 칸마다 `inputs/orca/`로 들어가는 Orca 문서(명령 help, Orca 가이드, 봇 대화 앞에 붙는 글).
 - `vendor-r1/`, `facts/orca-bot-structure.md`, `audit/r1-gpt*.json`: 1회차(r1)의 입력과 채점 기록. r1의 `vendor-r1/orca-bot-system-prompt.md`는 번들의 틀에서 뽑은 것이다.
 - `facts/orca-facts.md`: 채점자와 검토자에게 주는 확인된 Orca 사실. 출처는 줄마다 달려 있다.
-- `blind.py`: 한 label의 칸을 레포 밖 폴더에 별칭(`x1`…)으로 복사한다. 조건을 드러내는 낱말(`audit/mask-terms.txt`)은 복사본에서만 가린다. 별칭 대응표는 `runs/<label>.blindmap.tsv`에 남는다.
+- `blind.py`: 한 label(쉼표로 여럿)의 칸을 레포 밖 폴더에 별칭(`x1`…)으로 복사한다. 조건을 드러내는 낱말(`audit/mask-terms.txt`)은 복사본에서만 가린다. 별칭 대응표는 `runs/<label>.blindmap.tsv`에 남는다.
 - `audit/prompt.md`, `audit/schema.json`: 채점 프롬프트와 답의 JSON 스키마. 채점자는 `blind.py`가 만든 폴더를 작업 폴더로 삼고, 그 안의 `GRADING.md`가 이 프롬프트다.
 - `runs/`: 실행 산출물. 커밋하지 않는다.
 

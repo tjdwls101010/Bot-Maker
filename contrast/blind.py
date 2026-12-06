@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Build a blinded bundle of one label's contrast runs for a grader or a reader.
+"""Build a blinded bundle of contrast runs for a grader or a reader.
 
-    contrast/blind.py <label> <out-dir>
+    contrast/blind.py <label>[,<label>...] <out-dir>
 
 <out-dir> must not exist and must lie outside this repository: a read-only grader can read anything under its working directory's tree, and the repository holds prompt.md (its first line names the arm), both skill bodies and the alias map.
 
-Copies, for every OK cell in runs/<label>.done, only work/home/, work/PLAN.md and work/QUESTIONS.md into <out-dir>/x<N>/ in shuffled order, with the cell's task text as TASK.md. Adds vendor/, facts/orca-facts.md, the grading prompt and its schema. Words that would name the arm (audit/mask-terms.txt, one per line, matched without case) are replaced with [masked] in the copies only.
+Copies, for every OK cell in each runs/<label>.done, only work/home/, work/PLAN.md and work/QUESTIONS.md into <out-dir>/x<N>/ in shuffled order, with the cell's task text as TASK.md. Adds vendor/, facts/orca-facts.md, the grading prompt and its schema. Words that would name the arm (audit/mask-terms.txt, one per line, matched without case) are replaced with [masked] in the copies only.
 
-Writes runs/<label>.blindmap.tsv (alias, cell, masked-word count), which stays out of <out-dir>. Prints that path and the aliases. Exit 0; 2 on bad arguments or when a cell in the label FAILED.
+Writes runs/<first label>.blindmap.tsv (alias, cell, masked-word count), which stays out of <out-dir>. Prints that path and the aliases. Exit 0; 2 on bad arguments or when a cell in a label FAILED.
 """
 import random
 import re
@@ -22,22 +22,23 @@ def main() -> int:
     if len(sys.argv) != 3:
         print(__doc__, file=sys.stderr)
         return 2
-    label, out = sys.argv[1], Path(sys.argv[2]).resolve()
-    done = C / "runs" / f"{label}.done"
-    if not done.is_file():
-        print(f"no runs/{label}.done", file=sys.stderr)
-        return 2
+    labels, out = sys.argv[1].split(","), Path(sys.argv[2]).resolve()
+    for label in labels:
+        if not (C / "runs" / f"{label}.done").is_file():
+            print(f"no runs/{label}.done", file=sys.stderr)
+            return 2
     if out.exists() or C.parent in out.parents or out == C.parent:
         print("out-dir must not exist and must be outside the repository", file=sys.stderr)
         return 2
     cells = []
-    for line in done.read_text().splitlines():
-        parts = line.split()
-        if len(parts) >= 2 and parts[1] == "FAILED":
-            print(f"cell FAILED, rerun it under a new label first: {parts[0]}", file=sys.stderr)
-            return 2
-        if len(parts) >= 2 and parts[1] == "OK":
-            cells.append(parts[0])
+    for label in labels:
+        for line in (C / "runs" / f"{label}.done").read_text().splitlines():
+            parts = line.split()
+            if len(parts) >= 2 and parts[1] == "FAILED":
+                print(f"cell FAILED, rerun it under a new label first: {parts[0]}", file=sys.stderr)
+                return 2
+            if len(parts) >= 2 and parts[1] == "OK":
+                cells.append((label, parts[0]))
     if not cells:
         print("no OK cells", file=sys.stderr)
         return 2
@@ -48,7 +49,7 @@ def main() -> int:
     random.shuffle(cells)
     out.mkdir(parents=True)
     rows = []
-    for n, cell in enumerate(cells, 1):
+    for n, (label, cell) in enumerate(cells, 1):
         rest = cell[len(label) + 1:]
         task = next(t for t in tasks if rest.startswith(t + "-"))
         src, dst = C / "runs" / cell / "work", out / f"x{n}"
@@ -75,7 +76,7 @@ def main() -> int:
     shutil.copy(C / "facts" / "orca-facts.md", out / "orca-facts.md")
     shutil.copy(C / "audit" / "prompt.md", out / "GRADING.md")
     shutil.copy(C / "audit" / "schema.json", out / "schema.json")
-    mapping = C / "runs" / f"{label}.blindmap.tsv"
+    mapping = C / "runs" / f"{labels[0]}.blindmap.tsv"
     mapping.write_text("".join(f"{a}\t{c}\t{h}\n" for a, c, h in rows))
     print(mapping)
     print(" ".join(a for a, _, _ in rows))

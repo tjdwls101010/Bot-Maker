@@ -14,3 +14,4 @@ Delegation that moves
 Finding over calendar
 Reader over record
 Live over copied
+Delegation is a starting scope
