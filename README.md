@@ -75,9 +75,11 @@ Or invoke it by name with `/bot-maker`. Claude reads what already exists (a home
 What this does and does not show:
 
 - One or two designs per cell, one model, one grader. Differences of one step may be noise.
-- The owner read two pairs of first designs blind, from an earlier version of the skill, and preferred the arm K design both times; that version produced longer `SOUL.md` files and invented files at the root of the home. The text was rewritten after that. The current text has not been through the same blind reading.
+- The owner read two pairs of first designs blind, from an earlier version of the skill, and preferred the arm K design both times; that version produced longer `SOUL.md` files and invented files at the root of the home. The text was rewritten after that. The current text has not been through the same blind reading; its owner read all of it in a Korean rendering on 2026-12-08 and approved it unchanged.
 - `bot-maker` designs still have the longer `SOUL.md` (about 8KB against 5KB), and one design in the last round still bundled an unrun script despite the skill's warning.
-- Nothing here watched a real bot run for days, a bot open the skill to rework itself, or Orca's nightly tidy-up acting on a home.
+- One bot designed with the skill has been through its first night of scheduled runs, with its owner answering items for part of it. After a scheduled run failed it added no schedule: a later run found the failure in the bot's own records and changed one sentence of an automation file, as its `SOUL.md` lets it, then two minutes later took back the cause that first edit had asserted. The two merges it made with nobody asking were the two cases its `SOUL.md` names. It made the edit without opening the skill, which was listed in front of it.
+- That scheduled run ended at its start on a usage-limit message; the same message, with the same reset time, had appeared about twenty minutes earlier in one of the owner's own Claude Code sessions. The run's chat held no reply from the bot, the saved run history shows no second attempt, and a later run found and reported the failure about six hours on. What the Orca app showed the owner was not checked. The skill says nothing of this yet: it is one night, and a line waits on more.
+- This looked at one nightly tidy-up that added a note. Nothing here watched a bot over several days, or how its notes change over several nights.
 
 Every version of the text was also reviewed by Claude, GPT and Gemini workers, independently and then in debate, with fresh reviewers after each revision. Records are in [`contrast/audit/`](contrast/audit/) and the plan, with what changed along the way, in [`.claude/plans/`](.claude/plans/).
 
