@@ -9,6 +9,7 @@ bot-maker(`.claude/skills/bot-maker/SKILL.md`)가 봇 설계를 낫게 하는지
 - `evolve.py`, `blind_evolve.py`, `evolve/`: 교정받은 봇 장면. 이미 있는 집에 소유자의 교정(`evolve/corrections-*.md`)을 차례로 넣는다. `evolve/how-i-change.md`는 1회차에서 SOUL.md에 붙여 시험한 문단이고, 본문에는 처방하지 않기로 했다.
 - `frame/skill-maker.md`: K 조건의 본문. `~/.claude/skills/skill-maker/SKILL.md`에서 frontmatter를 뺀 것이다.
 - `vendor/`: 칸마다 `inputs/orca/`로 들어가는 Orca 문서(명령 help, Orca 가이드, 봇 대화 앞에 붙는 글).
+- `vendor-LICENSE`: `vendor/`의 문서에 적용되는 Orca의 MIT 라이선스 고지. `run.sh`와 `blind.py`가 `vendor/`를 통째로 복사하므로, 비교 입력에 섞이지 않게 폴더 밖에 둔다.
 - `audit/r1-gpt.json`: 1회차(r1)의 채점 기록. r1의 입력(번들의 틀에서 뽑은 Orca 문서, F·S 조건의 사실 문서)은 더는 쓰지 않아 뺐다.
 - `facts/orca-facts.md`: 채점자와 검토자에게 주는 확인된 Orca 사실. 출처는 줄마다 달려 있다.
 - `blind.py`: 한 label(쉼표로 여럿)의 칸을 레포 밖 폴더에 별칭(`x1`…)으로 복사한다. 조건을 드러내는 낱말(`audit/mask-terms.txt`)은 복사본에서만 가린다. 별칭 대응표는 `runs/<label>.blindmap.tsv`에 남는다.
